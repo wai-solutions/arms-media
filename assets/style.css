@@ -606,3 +606,143 @@ html:not(.js) .chips{display:none}
 /* hero on phones: the red italic line must read over the film */
 .hin h1 em{text-shadow:0 1px 14px rgba(0,0,0,.85)}
 @media(max-width:700px){.hin h1 em{color:#ff5a50;font-weight:500}.hshade{background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.45) 35%,rgba(0,0,0,.7) 65%,rgba(0,0,0,.94) 100%)}}
+
+/* ===== x1: change brief (Dec 2026) — project display, founder, clients, story band, play buttons ===== */
+/* one play button everywhere: outline circle, fills red on hover */
+.xplay{position:absolute;z-index:4;right:20px;bottom:20px;width:40px;height:40px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s,border-color .2s,transform .2s}
+.xplay svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.xplay.big{left:28px;bottom:28px;right:auto;width:64px;height:64px;border-width:2px}
+.xplay.big svg{width:22px;height:22px;margin-left:3px}
+.xplay:hover,.xplay:focus-visible,.xffilm:hover .xplay,.xcard:hover .xplay{background:#e0312b;border-color:#e0312b}
+.xplay.inl{position:relative;left:auto;bottom:auto}
+
+/* section head */
+.xwork{padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px)}
+.xhead{margin-bottom:clamp(30px,4vw,48px)}
+.xhead h2{font-size:clamp(30px,4.6vw,64px);white-space:normal}
+.xserif{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;color:var(--red2);font-size:clamp(30px,4.2vw,58px);line-height:1.05;letter-spacing:-.01em;margin-top:6px}
+
+/* featured cards */
+.xfeat{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);background:#111;border:1px solid #232326;border-radius:14px;overflow:hidden;margin-bottom:22px}
+.xfeat.flip .xfmedia{order:2}
+.xfmedia{position:relative;aspect-ratio:16/9;background:#000}
+.xfmedia .xcover,.xfmedia img{display:block;width:100%;height:100%}
+.xfmedia img{object-fit:cover;transition:transform .6s ease}
+.xfeat:hover .xfmedia img{transform:scale(1.03)}
+.xfside{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.xfside .eyebrow{margin-bottom:10px}
+.xfside h3{font-size:clamp(28px,3vw,44px);line-height:1}
+.xfdesc{color:#cfcfd3;font-size:16px;line-height:1.55;margin:14px 0 18px}
+.xfside dl{display:grid;gap:8px;border-top:1px solid #2a2a2d;padding-top:14px;margin-bottom:18px}
+.xfside dl div{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14px}
+.xfside dt{color:#8d8d92;text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding-top:2px}
+.xmore{color:#ff6b62;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.xmore:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* filter chips */
+.xchips{display:flex;gap:10px;flex-wrap:wrap;margin:clamp(36px,5vw,56px) 0 22px}
+.xchip{min-height:42px;padding:0 18px;border:1px solid #3a3a3e;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:transparent;transition:.2s}
+.xchip:hover{border-color:#fff}
+.xchip.on{background:var(--red);border-color:var(--red)}
+
+/* project grid */
+.xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.xcard{position:relative;border-radius:12px;overflow:hidden;background:#151517;aspect-ratio:16/10}
+.xcard.wide{grid-column:1/-1;aspect-ratio:21/9}
+.xcard[hidden]{display:none}
+.xcard .xcover{position:absolute;inset:0;display:block}
+.xcard img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.xcard:hover img{transform:scale(1.04)}
+.xcard .xcover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.xcap{position:absolute;left:20px;right:76px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.xcap b{font-size:clamp(18px,1.7vw,24px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1}
+.xcap small{font-size:13px;color:#d6d6da;font-weight:500}
+.xcard .xplay{bottom:22px}
+.xcard.xall{display:flex;align-items:center;justify-content:center;border:1px solid #2e2e32;background:#111;text-align:center}
+.xcard.xall span{display:flex;flex-direction:column;gap:6px}
+.xcard.xall small{color:#8d8d92;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.xcard.xall b{font-size:clamp(20px,2vw,28px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.xcard.xall:hover{border-color:var(--red)}
+.flt .xcard.wide{grid-column:auto;aspect-ratio:16/10}
+
+/* founder: three equal-height columns on black */
+.xfounder{background:#000;border-top:1px solid #222;border-bottom:1px solid #222}
+.xfrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.35fr);min-height:clamp(420px,38vw,560px)}
+.xfport{position:relative;overflow:hidden;border-right:1px solid #222}
+.xfport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.xfid{padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;border-right:1px solid #222}
+.xfid h2{font-size:clamp(32px,3.6vw,56px)}
+.xfid .role{color:#cfcfd3;margin:16px 0 18px;font-size:17px}
+.xcred{list-style:none;display:grid;gap:8px;margin-bottom:22px;font-size:15px;color:#b9b9bd}
+.xcred b{color:#fff;font-weight:900;margin-right:4px}
+.xffilm{position:relative;display:block;overflow:hidden;background:#000;cursor:pointer}
+.xffilm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s}
+.xffilm:hover img{opacity:.7}
+.xftitle{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;z-index:2}
+.xftitle>span{display:flex;flex-direction:column;align-items:center}
+.xftitle .eyebrow{margin-bottom:6px}
+.xftitle b{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(28px,3vw,46px);line-height:1}
+.xftitle .laurel{width:34px;height:54px;fill:var(--red2)}
+.xftitle .laurel .stem{stroke:var(--red2);stroke-width:2}
+.xftitle .laurel.flip{transform:scaleX(-1)}
+
+/* clients on the dark page */
+.xclients{background:#0a0a0a;padding:clamp(70px,9vw,120px) 0}
+.xclients .xhead h2 em{color:var(--red2)}
+.xwall{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.xlogo{display:block;border-radius:10px;overflow:hidden;aspect-ratio:240/176;background:#fff;transition:transform .2s,box-shadow .2s}
+.xlogo img{width:100%;height:100%;object-fit:cover;display:block}
+a.xlogo:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--red2)}
+.xwall:not(.all) .xhid{display:none}
+.xclients .center{margin-top:34px}
+
+/* story band: two columns */
+.xstory{background:#0b0b0c;border-top:1px solid #222}
+.xsrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.xstory h2{font-size:clamp(36px,5vw,72px)}
+.xstory h2 em{color:#fff}
+.xstory .lead{color:#cfcfd3;margin-top:18px;max-width:34em}
+.xrows{list-style:none;margin-top:30px;border-top:1px solid #2a2a2d}
+.xrows li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2a2a2d;font-size:16px}
+.xrows span{color:#8d8d92;text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding-top:4px}
+.xrows a,.xrows b{font-weight:700}
+.xrows a:hover{color:#ff6b62}
+.xbrief{display:grid;gap:14px;background:rgba(255,255,255,.03);border:1px solid #2a2a2d;border-radius:14px;padding:clamp(22px,3vw,34px)}
+.xbrief label{display:grid;gap:6px;font-size:13px;color:#cfcfd3;letter-spacing:.04em}
+.xbrief input,.xbrief select,.xbrief textarea{font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.55);border-radius:8px;padding:12px 14px;width:100%}
+.xbrief select option{color:#000}
+.xbrief textarea{resize:vertical;min-height:120px}
+.xbrief input:focus,.xbrief select:focus,.xbrief textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.xbrief [aria-invalid=true]{border-color:#ff6b62}
+.xsend{background:#fff;color:#111;border:1px solid #fff;min-height:52px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px}
+.xsend:hover{background:var(--red2);border-color:var(--red2);color:#fff}
+.xnote{font-size:13px;color:#8d8d92}
+
+@media (max-width:1100px){.xwall{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:900px){
+ .xfeat,.xfeat.flip{grid-template-columns:1fr}.xfeat.flip .xfmedia{order:0}
+ .xfrow{grid-template-columns:1fr 1fr}.xfport{min-height:340px}.xfid{border-right:0}
+ .xffilm{grid-column:1/-1;min-height:300px;border-top:1px solid #222}
+ .xsrow{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .xgrid{grid-template-columns:1fr}.xcard.wide{aspect-ratio:16/10}
+ .xwall{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .xfrow{grid-template-columns:1fr}.xfport{min-height:420px;border-right:0}
+ .xplay.big{left:18px;bottom:18px;width:56px;height:56px}
+ .xcap{left:16px;bottom:16px}
+}
+@media (max-width:420px){.xwall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+
+/* play buttons on other pages: same outline circle */
+.card .media,.vtile{position:relative}
+.card .watch,.vtile .watch{position:absolute!important;left:auto!important;top:auto!important;right:20px!important;bottom:20px!important;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:1.5px solid #fff!important;background:rgba(0,0,0,.3)!important;box-shadow:none!important;justify-content:center!important;transform:none!important}
+.card .watch span,.vtile .watch span,.fmedia .watch span,.watch.big span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card .watch svg,.vtile .watch svg{width:14px!important;height:14px!important;margin-left:2px}
+.watch.big,.fmedia .watch{width:64px!important;height:64px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:2px solid #fff!important;background:rgba(0,0,0,.3)!important;justify-content:center!important;box-shadow:none!important}
+.watch.big svg,.fmedia .watch svg{width:22px!important;height:22px!important;margin-left:3px}
+.card .watch:hover,.vtile .watch:hover,.watch.big:hover,.fmedia .watch:hover{background:#e0312b!important;border-color:#e0312b!important}
+.xfeat.flip{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}
+.xfeat.flip .xfside{order:1}.xfeat.flip .xfmedia{order:2}
+@media (max-width:900px){.xfeat.flip{grid-template-columns:1fr}.xfeat.flip .xfmedia{order:0}}
+.xsend{display:flex;align-items:center;justify-content:center;width:100%}
