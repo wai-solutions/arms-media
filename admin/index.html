@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ARMS admin panel</title>
+<link rel="icon" href="../assets/favicon.png">
+<style>
+@font-face{font-family:M;src:url(../assets/f/montserrat.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:H;src:url(../assets/f/hanken-grotesk.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+:root{--bg:#0b0b0c;--card:#141416;--line:#26262a;--txt:#f2f2f2;--mut:#9a9aa1;--red:#b3151c}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.5 M,system-ui,sans-serif}
+a{color:#fff}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(180deg,#b3151c,#960f15);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:none;border:1px solid #3a3a40}
+.btn:disabled{opacity:.45;cursor:default}
+h1,h2{font-family:H;text-transform:uppercase;font-weight:600;letter-spacing:-.01em;margin:0}
+/* login */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.lcard{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px}
+.lcard img{width:64px;display:block;margin-bottom:18px}
+.lcard h1{font-size:34px;line-height:1;margin-bottom:10px}
+.lcard p{color:var(--mut);margin:0 0 18px}
+.lcard input[type=password]{width:100%;height:48px;border-radius:12px;border:1px solid #33333a;background:#0e0e10;color:#fff;padding:0 14px;margin-bottom:12px}
+.lcard label.rm{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:18px}
+.lcard details{margin-top:22px;color:var(--mut);font-size:14px}
+.lcard details summary{cursor:pointer;color:#fff}
+.lcard ol{padding-left:18px}
+.err{color:#ff8b8b;min-height:22px;font-size:14px}
+/* app */
+#app{display:none;height:100%;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{width:34px}
+header h1{font-size:20px}
+nav.tabs{display:flex;gap:6px;margin-left:12px}
+nav.tabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--mut);cursor:pointer;font-weight:600}
+nav.tabs button.on{border-color:#3a3a40;color:#fff}
+header .sp{flex:1}
+#who{color:var(--mut);font-size:13px}
+main{flex:1;min-height:0;display:flex}
+.pane{display:none;flex:1;min-height:0}
+.pane.on{display:flex}
+/* pages */
+#pgside{width:280px;border-right:1px solid var(--line);overflow:auto;padding:12px}
+#pgside input{width:100%;height:38px;border-radius:10px;border:1px solid #33333a;background:#0e0e10;color:#fff;padding:0 12px;margin-bottom:10px}
+#pglist button{display:block;width:100%;text-align:left;background:none;border:0;color:#d6d6da;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px}
+#pglist button:hover{background:#1b1b1f}
+#pglist button.on{background:#232328;color:#fff}
+#pglist small{display:block;color:var(--mut);font-size:11px}
+#pgmain{flex:1;display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .msg{color:var(--mut);font-size:13px;flex:1;min-width:200px}
+.bar .msg b{color:#fff}
+#frame{flex:1;border:0;width:100%;background:#000}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--mut);padding:30px;text-align:center}
+/* pictures */
+#pics{flex:1;overflow:auto;padding:20px}
+#pics h2{font-size:22px;margin:8px 0 12px}
+#pics p.note{color:var(--mut);margin:0 0 18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:34px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tile .im{aspect-ratio:16/10;background:#0e0e10 center/contain no-repeat}
+.tile.logo .im{background-color:#fff;background-size:70% auto}
+.tile .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-size:12px;color:var(--mut)}
+.tile .ft button{height:32px;padding:0 12px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d21;border:1px solid #34343a;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:none;max-width:90vw;z-index:9}
+@media (max-width:800px){#pgside{width:100%;max-height:34vh;border-right:0;border-bottom:1px solid var(--line)}.pane.on#pPages{flex-direction:column}nav.tabs{margin-left:0}}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <div class="lcard">
+  <img src="../assets/logo-mark.png" alt="ARMS">
+  <h1>Admin panel</h1>
+  <p>Edit the text and pictures of the ARMS website. Changes go live on the website about two minutes after you save.</p>
+  <input id="tok" type="password" placeholder="Your GitHub access key" autocomplete="off" spellcheck="false">
+  <label class="rm"><input type="checkbox" id="rem"> Remember me on this device</label>
+  <button class="btn" id="go">Sign in</button>
+  <div class="err" id="lerr"></div>
+  <details>
+   <summary>How to get your access key (one time)</summary>
+   <ol>
+    <li>Sign in to GitHub with an account that is a member of <b>wai-solutions</b>.</li>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+    <li>Name it "ARMS admin". Under <b>Resource owner</b> choose <b>wai-solutions</b>.</li>
+    <li>Under <b>Repository access</b> choose <b>Only select repositories</b> → <b>arms-media</b>.</li>
+    <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+    <li>Click <b>Generate token</b>, copy it and paste it above. Keep it private, like a password.</li>
+   </ol>
+   <p>The key stays in this browser only. It is sent only to GitHub.</p>
+  </details>
+ </div>
+</section>
+
+<section id="app">
+ <header>
+  <img src="../assets/logo-mark.png" alt="">
+  <h1>ARMS admin</h1>
+  <nav class="tabs"><button data-t="pPages" class="on">Pages</button><button data-t="pPics">Pictures</button></nav>
+  <span class="sp"></span>
+  <span id="who"></span>
+  <a class="btn ghost" href="../" target="_blank" rel="noopener">Open website</a>
+  <button class="btn ghost" id="out">Sign out</button>
+ </header>
+ <main>
+  <div class="pane on" id="pPages">
+   <aside id="pgside"><input id="pgq" placeholder="Find a page"><div id="pglist">Loading pages…</div></aside>
+   <div id="pgmain">
+    <div class="bar"><span class="msg" id="pgmsg">Choose a page on the left.</span>
+     <button class="btn ghost" id="undo" disabled>Undo changes</button>
+     <button class="btn" id="save" disabled>Save and publish</button></div>
+    <div class="empty" id="pgempty">Click any text on the page to change it. Click a picture to replace it.<br>Then press "Save and publish".</div>
+    <iframe id="frame" title="Page editor" sandbox="allow-same-origin" style="display:none"></iframe>
+   </div>
+  </div>
+  <div class="pane" id="pPics"><div id="pics"></div></div>
+ </main>
+</section>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var OWNER='wai-solutions',REPO='arms-media',BRANCH='main',API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+var SITE=new URL('../',location.href).href; // website root (this file lives in /admin/)
+var $=function(s){return document.querySelector(s)};
+var token='',tree=[],cur=null,dirty=0,pending={};
+
+function store(){try{return localStorage.getItem('armsTok')||sessionStorage.getItem('armsTok')||''}catch(e){return ''}}
+function toast(t,ms){var e=$('#toast');e.innerHTML=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},ms||5000)}
+function gh(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ return fetch(path.indexOf('http')===0?path:API+path,opt).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){var e=new Error(j.message||('GitHub error '+r.status));e.status=r.status;throw e});return r.status===204?{}:r.json()})}
+function b64utf8(str){var bytes=new TextEncoder().encode(str);return b64bytes(bytes)}
+function b64bytes(bytes){var s='',CH=0x8000;for(var i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(s)}
+function fromB64(b){var bin=atob(b.replace(/\n/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function getFile(path){return gh('/contents/'+encodeURI(path)+'?ref='+BRANCH)}
+function putFile(path,b64,sha,msg){return gh('/contents/'+encodeURI(path),{method:'PUT',body:JSON.stringify({message:msg,content:b64,sha:sha,branch:BRANCH})})}
+
+/* sign in */
+function signin(t,remember){token=t.trim();$('#lerr').textContent='';$('#go').disabled=true;
+ gh('').then(function(r){if(!r.permissions||!r.permissions.push)throw new Error('This key can read the website but cannot save changes. Give it "Contents: Read and write".');
+  try{(remember?localStorage:sessionStorage).setItem('armsTok',token)}catch(e){}
+  return gh('https://api.github.com/user').catch(function(){return{}})}).then(function(u){
+  $('#login').style.display='none';$('#app').style.display='flex';$('#who').textContent=u&&u.login?'Signed in as '+u.login:'';loadTree()})
+ .catch(function(e){$('#lerr').textContent=e.status===401?'This key is not valid or has expired.':e.status===404?'This key has no access to wai-solutions/arms-media.':e.message;token=''})
+ .finally(function(){$('#go').disabled=false})}
+$('#go').onclick=function(){if($('#tok').value.trim())signin($('#tok').value,$('#rem').checked)};
+$('#tok').onkeydown=function(e){if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=function(){if(dirty&&!confirm('You have unsaved changes. Sign out anyway?'))return;try{localStorage.removeItem('armsTok');sessionStorage.removeItem('armsTok')}catch(e){}location.reload()};
+var saved=store();if(saved)signin(saved,!!(function(){try{return localStorage.getItem('armsTok')}catch(e){}})());
+
+/* tabs */
+[].forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.onclick=function(){
+ [].forEach.call(document.querySelectorAll('nav.tabs button'),function(x){x.classList.toggle('on',x===b)});
+ [].forEach.call(document.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+ if(b.dataset.t==='pPics')renderPics()}});
+
+/* pages list */
+function niceName(p){if(p==='index.html')return 'Homepage';var d=p.replace(/\/index\.html$/,'').replace(/\.html$/,'');var n=d.split('/').pop().replace(/-/g,' ');return n.charAt(0).toUpperCase()+n.slice(1)}
+function loadTree(){gh('/git/trees/'+BRANCH+'?recursive=1').then(function(r){tree=r.tree||[];listPages()}).catch(function(e){$('#pglist').textContent=e.message})}
+function listPages(){var q=($('#pgq').value||'').toLowerCase();
+ var pages=tree.filter(function(t){return t.type==='blob'&&/\.html$/.test(t.path)&&t.path.indexOf('admin/')!==0&&t.path!=='404.html'})
+  .sort(function(a,b){var o=function(p){return p==='index.html'?0:p.split('/').length}; return o(a.path)-o(b.path)||a.path.localeCompare(b.path)});
+ var box=$('#pglist');box.innerHTML='';
+ pages.forEach(function(t){var nm=niceName(t.path);if(q&&(nm+' '+t.path).toLowerCase().indexOf(q)<0)return;
+  var b=document.createElement('button');b.innerHTML=nm+'<small>'+t.path.replace(/index\.html$/,'')+'</small>';if(cur&&cur.path===t.path)b.classList.add('on');
+  b.onclick=function(){if(dirty&&!confirm('You have unsaved changes on this page. Leave without saving?'))return;openPage(t.path)};box.appendChild(b)})}
+$('#pgq').oninput=listPages;
+
+/* page editor */
+var EDIT='h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,blockquote,small,a,button,label,td,th,.eyebrow,.tagl';
+function openPage(path){dirty=0;pending={};setBar('Opening <b>'+niceName(path)+'</b>…');$('#save').disabled=true;$('#undo').disabled=true;
+ getFile(path).then(function(f){cur={path:path,sha:f.sha,src:fromB64(f.content)};render();listPages()}).catch(function(e){setBar(e.message)})}
+function render(){var src=cur.src,dir=cur.path.indexOf('/')>-1?cur.path.replace(/[^\/]*$/,''):'';
+ var html=src.replace(/<head([^>]*)>/i,'<head$1><base href="'+SITE+dir+'" data-adm><style data-adm>[data-ed]{outline:1px dashed rgba(255,255,255,.0);cursor:text;transition:outline-color .15s}[data-ed]:hover{outline:1px dashed rgba(255,255,255,.55)!important;outline-offset:3px}[data-ed]:focus{outline:2px solid #c41a21!important;outline-offset:3px}[data-im]{cursor:copy}[data-im]:hover{outline:3px solid #c41a21!important;outline-offset:-3px}*{animation:none!important}html.splash body::before{display:none}</style>');
+ var fr=$('#frame');$('#pgempty').style.display='none';fr.style.display='block';
+ fr.onload=function(){prepare(fr.contentDocument)};fr.srcdoc=html}
+function prepare(doc){
+ var all=[].slice.call(doc.body.querySelectorAll(EDIT));
+ all.forEach(function(el){if(el.closest('script,style,noscript,svg'))return;if(el.querySelector(EDIT))return;if(!el.textContent.trim())return;
+  el.setAttribute('contenteditable','true');el.setAttribute('data-ed','');el.setAttribute('spellcheck','true');
+  el.addEventListener('input',function(){mark()})});
+ [].forEach.call(doc.querySelectorAll('img,[style*="background-image"]'),function(el){if(el.closest('[data-ed]')&&el.tagName!=='IMG')return;el.setAttribute('data-im','')});
+ doc.addEventListener('click',function(e){var a=e.target.closest('a,button');if(a)e.preventDefault();
+  var im=e.target.closest('[data-im]');if(im&&!e.target.closest('[data-ed]')){e.preventDefault();pickImage(im,doc)}},true);
+ doc.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-ed]')&&!/^(P|LI|DD|BLOCKQUOTE)$/.test(e.target.tagName)){e.preventDefault()}},true);
+ // show hidden reveal content without scripts
+ [].forEach.call(doc.querySelectorAll('*'),function(el){var cs=doc.defaultView.getComputedStyle(el);if(cs.opacity==='0'&&!el.closest('.fxsplash'))el.style.setProperty('opacity','1','important')});
+ setBar('Editing <b>'+niceName(cur.path)+'</b>. Click text to change it, or a picture to replace it.')}
+function mark(){dirty=1;$('#save').disabled=false;$('#undo').disabled=false;setBar('Unsaved changes on <b>'+niceName(cur.path)+'</b>.')}
+function setBar(h){$('#pgmsg').innerHTML=h}
+$('#undo').onclick=function(){if(!cur)return;dirty=0;pending={};$('#save').disabled=true;$('#undo').disabled=true;render()};
+function serialize(doc){var c=doc.documentElement.cloneNode(true);
+ [].forEach.call(c.querySelectorAll('[data-adm]'),function(e){e.remove()});
+ [].forEach.call(c.querySelectorAll('[data-ed]'),function(e){e.removeAttribute('data-ed');e.removeAttribute('contenteditable');e.removeAttribute('spellcheck')});
+ [].forEach.call(c.querySelectorAll('[data-im]'),function(e){e.removeAttribute('data-im')});
+ [].forEach.call(c.querySelectorAll('[style]'),function(e){var s=e.getAttribute('style').replace(/opacity:\s*1\s*!important;?/g,'').trim();if(s)e.setAttribute('style',s);else e.removeAttribute('style')});
+ var dt=/^\s*<!doctype[^>]*>/i.exec(cur.src);return (dt?dt[0]:'<!doctype html>')+'\n'+c.outerHTML}
+$('#save').onclick=function(){if(!cur||!dirty)return;var doc=$('#frame').contentDocument,html=serialize(doc),btn=$('#save');btn.disabled=true;setBar('Saving…');
+ var jobs=Object.keys(pending).map(function(p){return pending[p]});
+ jobs.reduce(function(pr,j){return pr.then(function(){return saveImage(j)})},Promise.resolve())
+ .then(function(){return putFile(cur.path,b64utf8(html),cur.sha,'Admin: edit '+niceName(cur.path))})
+ .then(function(r){cur.sha=r.content.sha;cur.src=html;dirty=0;pending={};$('#undo').disabled=true;setBar('Saved. <b>'+niceName(cur.path)+'</b> will be live on the website in about 2 minutes.');toast('Saved and publishing. Live in about 2 minutes.')})
+ .catch(function(e){btn.disabled=false;setBar('Could not save: '+e.message+(e.status===409?' Someone else changed this page. Press "Undo changes" to reload it, then edit again.':''))})};
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* replacing pictures */
+var pickCb=null;
+$('#file').onchange=function(){var f=this.files[0];this.value='';if(f&&pickCb)pickCb(f)};
+function srcOf(el){if(el.tagName==='IMG')return el.getAttribute('src');var m=/url\((['"]?)([^'")]+)\1\)/.exec(el.getAttribute('style')||'');return m&&m[2]}
+function repoPath(src,base){var u=new URL(src,base);if(u.href.indexOf(SITE)!==0)return null;return decodeURIComponent(u.pathname.slice(new URL(SITE).pathname.length))}
+function pickImage(el,doc){var src=srcOf(el);if(!src)return;var path=repoPath(src.split('?')[0],doc.baseURI);
+ if(!path){toast('This picture comes from another website and cannot be replaced here.');return}
+ if(!/\.(webp|jpe?g|png)$/i.test(path)){toast('This file type cannot be replaced here.');return}
+ pickCb=function(f){encode(f,path).then(function(blob){var url=URL.createObjectURL(blob);
+   if(el.tagName==='IMG'){el.removeAttribute('srcset');el.setAttribute('src',url)}else el.style.backgroundImage='url('+url+')';
+   pending[path]={path:path,blob:blob,restore:function(){if(el.tagName==='IMG')el.setAttribute('src',src);else el.style.backgroundImage='url('+src+')'}};
+   mark();toast('Picture ready. It is saved to <b>'+path+'</b> when you press "Save and publish".<br>Everywhere this picture is used will change.',7000)}).catch(function(e){toast(e.message)})};
+ $('#file').click()}
+function encode(file,path){return new Promise(function(res,rej){var img=new Image();img.onload=function(){
+  var w=img.naturalWidth,h=img.naturalHeight,max=2200;if(w>max){h=Math.round(h*max/w);w=max}
+  var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+  var type=/\.png$/i.test(path)?'image/png':/\.jpe?g$/i.test(path)?'image/jpeg':'image/webp';
+  c.toBlob(function(b){b?res(b):rej(new Error('Could not read this picture.'))},type,.86)};
+ img.onerror=function(){rej(new Error('This file is not a picture the browser can read.'))};img.src=URL.createObjectURL(file)})}
+function saveImage(j){return j.blob.arrayBuffer().then(function(buf){var b64=b64bytes(new Uint8Array(buf));
+ return getFile(j.path).then(function(f){return f.sha},function(e){if(e.status===404)return undefined;throw e})
+  .then(function(sha){return putFile(j.path,b64,sha,'Admin: replace picture '+j.path)})})}
+
+/* pictures tab */
+var GROUPS=[['Project covers','assets/cv/','Covers of the films on the homepage and Work page.',''],['Client logos','assets/cl/','Logos in the "Trusted by" section. Use a logo on a white or clear background.','logo'],['DRP9 page','assets/drp9/','Pictures on the DRP9 project page.','']];
+function renderPics(){var box=$('#pics');if(box.dataset.done)return;box.dataset.done=1;
+ box.innerHTML='<p class="note">Replace a picture by uploading a new one. It keeps the same name, so every page that uses it updates. The new picture goes live in about 2 minutes. Use a picture with the same shape (landscape or portrait) as the old one.</p>';
+ GROUPS.forEach(function(g){var items=tree.filter(function(t){return t.type==='blob'&&t.path.indexOf(g[1])===0&&t.path.slice(g[1].length).indexOf('/')<0&&/\.(webp|jpe?g|png)$/i.test(t.path)});if(!items.length)return;
+  var h=document.createElement('h2');h.textContent=g[0];box.appendChild(h);var p=document.createElement('p');p.className='note';p.textContent=g[2];box.appendChild(p);
+  var grid=document.createElement('div');grid.className='grid';box.appendChild(grid);
+  items.forEach(function(t){var d=document.createElement('div');d.className='tile '+g[3];
+   d.innerHTML='<div class="im"></div><div class="ft"><span>'+t.path.split('/').pop()+'</span><button class="btn ghost">Replace</button></div>';
+   var im=d.querySelector('.im');im.style.backgroundImage='url('+SITE+t.path+'?'+t.sha.slice(0,7)+')';
+   d.querySelector('button').onclick=function(){var btn=this;pickCb=function(f){btn.disabled=true;btn.textContent='Saving…';
+     encode(f,t.path).then(function(blob){im.style.backgroundImage='url('+URL.createObjectURL(blob)+')';return saveImage({path:t.path,blob:blob})})
+     .then(function(){btn.textContent='Saved';toast('Picture saved. Live in about 2 minutes.')})
+     .catch(function(e){btn.textContent='Replace';toast('Could not save: '+e.message)}).finally(function(){btn.disabled=false})};$('#file').click()};
+   grid.appendChild(d)})})}
+})();
+</script>
+</body>
+</html>
