@@ -35,7 +35,7 @@ root.classList.add('ready');
 /* hero reel: load only after the page is done, never on slow or data-saver connections */
 window.addEventListener('load',function(){var v=d.getElementById('hvid');if(!v)return;var c=navigator.connection||{};
  if(c.saveData||/2g|3g/.test(c.effectiveType||''))return;
- v.src=v.dataset.src;v.play().then(function(){v.classList.add('on')}).catch(function(){});
+ if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().then(function(){v.classList.add('on')}).catch(function(){});
  if('IntersectionObserver' in window)new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){!v.dataset.hold&&v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})}).observe(v)});
 /* player: a Drive preview is only fetched when someone presses Watch; the still shows at once with a loading line */
 var f=d.getElementById('lbf'),t=d.getElementById('lbt'),o=d.getElementById('lbo')||{},opener=null;

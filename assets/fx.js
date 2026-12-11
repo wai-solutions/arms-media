@@ -28,6 +28,18 @@ if(W.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',Scrol
  d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;var t=d.querySelector(h);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.4})}});
  var lb=d.getElementById('lb');if(lb)new MutationObserver(function(){lb.open?lenis.stop():lenis.start()}).observe(lb,{attributes:true,attributeFilter:['open']})}
 
+/* liquid red surfaces: the brand gradient behind key sections */
+function liquid(el,v){if(!el||el.querySelector(':scope>.lqbg'))return;el.classList.add('lq');if(v)el.classList.add('lq'+v);
+ var b=d.createElement('div');b.className='lqbg';b.setAttribute('aria-hidden','true');var g=d.createElement('div');g.className='lqgr';g.setAttribute('aria-hidden','true');el.insertBefore(g,el.firstChild);el.insertBefore(b,el.firstChild);return b}
+W.__liquid=liquid;
+
+/* hero film: plays as soon as the page opens, and starts again from the beginning every time you come back to it */
+var hv=d.getElementById('hvid');
+if(hv){if(!hv.getAttribute('src')&&hv.dataset.src){hv.src=hv.dataset.src}hv.preload='auto';hv.muted=true;hv.setAttribute('playsinline','');
+ var restart=function(){if(hv.dataset.hold)return;try{hv.currentTime=0}catch(e){}var p=hv.play();if(p&&p.then)p.then(function(){hv.classList.add('on')}).catch(function(){})};
+ restart();hv.addEventListener('loadeddata',function(){if(hv.paused&&!hv.dataset.hold)restart()},{once:true});
+ W.__heroRestart=restart}
+
 /* progress line */
 var bar=d.createElement('div');bar.className='fxbar';d.body.appendChild(bar);
 gsap.to(bar,{scaleX:1,ease:'none',scrollTrigger:{trigger:d.body,start:'top top',end:'bottom bottom',scrub:.3}});
@@ -62,6 +74,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
   hero.insertBefore(wall,stage.nextSibling);
   var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
+  ScrollTrigger.create({trigger:hero,start:'top top',end:'+=140%',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
   tl.to(hin,{yPercent:-30,opacity:0,ease:'power2.in',duration:.35},0)
     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(22% 28% 22% 28% round 22px)',ease:'power2.inOut',duration:.6},.15)
     .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.25,ease:'none',duration:.6},.15);
@@ -71,9 +84,11 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  }else{
   gsap.to(stage.querySelectorAll('.hposter,.hvid'),{yPercent:18,scale:1.1,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   gsap.to(hin,{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
  }
 }
 
+liquid(d.querySelector('.fxsay'),3);liquid(d.querySelector('.xstory'),2);$$('.pagehead').forEach(function(x){liquid(x,1)});liquid(d.querySelector('.nums'),1);
 /* statement: held in the middle of the screen while its words light up one by one */
 var sayEl=d.querySelector('.fxsay');
 if(sayEl){var lw=sayEl.querySelectorAll('.fxl');
@@ -162,7 +177,7 @@ $$('.wgrid .card,.grid .card,.fgrid>div,.related .card').forEach(function(c){gsa
 var foot=d.querySelector('.foot');
 if(foot){var band=d.createElement('section');band.className='fxband';band.setAttribute('aria-hidden','true');
  var t='<span>From the first frame</span><em>to the final cut</em><span>ARMS Media Solutions</span><em>Film and video</em>';
- band.innerHTML='<div class="fxrow">'+t+t+t+'</div><div class="fxrow">'+t+t+t+'</div>';foot.parentNode.insertBefore(band,foot);
+ band.innerHTML='<div class="fxrow">'+t+t+t+'</div><div class="fxrow">'+t+t+t+'</div>';foot.parentNode.insertBefore(band,foot);liquid(band,2);
  var rows=band.querySelectorAll('.fxrow');
  gsap.fromTo(rows[0],{xPercent:-5},{xPercent:-35,ease:'none',scrollTrigger:{trigger:band,start:'top bottom',end:'bottom top',scrub:true}});
  gsap.fromTo(rows[1],{xPercent:-40},{xPercent:-10,ease:'none',scrollTrigger:{trigger:band,start:'top bottom',end:'bottom top',scrub:true}})}
