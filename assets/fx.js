@@ -17,6 +17,12 @@ if(!still){if(d.visibilityState!=='hidden')d.body.appendChild(cur);requestAnimat
   var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
   e.preventDefault();root.classList.add('fxleave');setTimeout(function(){location.href=u.href},560)})}
 
+/* Industries menu: click or tap to open, Escape or outside click to close */
+$$('.navdd').forEach(function(dd){var b=dd.querySelector('.navddb');
+ b.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList.contains('open');dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+ d.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+ dd.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})});
+
 if(still||!W.gsap||!W.ScrollTrigger)return;
 root.classList.add('fx');if(fine)root.classList.add('fxt');
 gsap.registerPlugin(ScrollTrigger);
@@ -187,11 +193,11 @@ $$('.wgrid .card,.grid .card,.fgrid>div,.related .card').forEach(function(c){gsa
 /* ===== kinetic band before the footer ===== */
 var foot=d.querySelector('.foot');
 if(foot){var band=d.createElement('section');band.className='fxband';band.setAttribute('aria-hidden','true');
- var t='<span>From the first frame</span><em>to the final cut</em><span>ARMS Media Solutions</span><em>Film and video</em>';
- band.innerHTML='<div class="fxrow">'+t+t+t+'</div><div class="fxrow">'+t+t+t+'</div>';foot.parentNode.insertBefore(band,foot);
+ var t='<span><b>From the first frame</b> to the final cut</span><i aria-hidden="true"></i><span><b>ARMS</b> Media Solutions</span><i aria-hidden="true"></i><span><b>Film</b> and video production</span><i aria-hidden="true"></i>';
+ band.innerHTML='<div class="fxrow">'+t+t+t+'</div>';foot.parentNode.insertBefore(band,foot);
  var rows=band.querySelectorAll('.fxrow');
  gsap.fromTo(rows[0],{xPercent:-5},{xPercent:-35,ease:'none',scrollTrigger:{trigger:band,start:'top bottom',end:'bottom top',scrub:true}});
- gsap.fromTo(rows[1],{xPercent:-40},{xPercent:-10,ease:'none',scrollTrigger:{trigger:band,start:'top bottom',end:'bottom top',scrub:true}})}
+ if(rows[1])gsap.fromTo(rows[1],{xPercent:-40},{xPercent:-10,ease:'none',scrollTrigger:{trigger:band,start:'top bottom',end:'bottom top',scrub:true}})}
 
 /* keep triggers right as pictures and fonts load */
 W.addEventListener('load',function(){ScrollTrigger.refresh()});

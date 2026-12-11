@@ -318,3 +318,55 @@ html body .askin h2,html body .askin h3{font-size:clamp(28px,3.2vw,48px)!importa
 @media (max-width:700px){.lgrid.all .lc:nth-child(n+13){display:block!important}.lcta{grid-column:span 3}}
 html body .cl b{color:#fff!important}
 html body .wp{display:inline-flex!important;width:auto!important;align-self:flex-start}
+
+/* ===== Industries menu ===== */
+.navdd{position:relative;display:inline-flex}
+.navddb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.navddb svg{width:12px;height:12px;transition:transform .25s}
+.navdd.open .navddb svg{transform:rotate(180deg)}
+.navddp{position:absolute;top:calc(100% + 18px);left:50%;min-width:250px;transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;background:rgba(14,13,15,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;display:flex;flex-direction:column;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);transition:opacity .25s,transform .25s,visibility .25s;z-index:60}
+.navddp::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.navddp a{padding:10px 14px;border-radius:9px;font-size:15px;font-weight:500;white-space:nowrap;color:rgba(255,255,255,.85);transition:background .2s,color .2s}
+.navddp a:first-child{font-weight:700;color:#fff}
+.navddp a:hover,.navddp a:focus-visible{background:rgba(255,255,255,.07);color:#fff}
+.navddp .ddall{margin-top:4px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 9px 9px;color:#cf2027;font-weight:600}
+.navdd.open .navddp{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+@media (hover:hover) and (min-width:1001px){.navdd:hover .navddp{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}.navdd:hover .navddb svg{transform:rotate(180deg)}}
+@media (max-width:1000px){
+ .nav{overflow-y:auto}
+ .navdd{flex-direction:column;align-items:center}
+ .navddp{position:static;transform:none;min-width:0;background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0;max-height:0;overflow:hidden;opacity:1;visibility:visible;transition:max-height .35s}
+ .navdd.open .navddp{transform:none;max-height:480px;padding-top:10px}
+ .navddp a{font-size:17px;text-align:center;padding:8px 14px}
+ .navddp::before{display:none}
+}
+
+/* ===== Industries page ===== */
+.indchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.indchips a{min-height:42px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #3a3a3e;border-radius:999px;font-size:14px;font-weight:600;transition:border-color .2s,background .2s}
+.indchips a:first-child{background:#9e0f15;border-color:#9e0f15}
+.indchips a:hover{border-color:#fff}
+.indsec{border-top:1px solid #1d1d20}
+.indhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(26px,3vw,40px)}
+.indhead .lead{margin:0 0 18px;color:rgba(255,255,255,.78)}
+.indgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#real-estate .indgrid,#banking .indgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.indc{display:flex;flex-direction:column;gap:4px}
+.indm{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#151517;margin-bottom:10px}
+.indm img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.indc:hover .indm img{transform:scale(1.06)}
+.indc b{font-size:18px;font-weight:600;line-height:1.2}
+.indc small{font-size:14px;color:rgba(255,255,255,.6)}
+@media (max-width:900px){.indhead{grid-template-columns:1fr}.indgrid,#real-estate .indgrid,#banking .indgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.indgrid,#real-estate .indgrid,#banking .indgrid{grid-template-columns:1fr}}
+html body .navddb{font-weight:inherit!important;font-size:inherit!important;color:inherit}
+.navddb.is-current{box-shadow:inset 0 -2px 0 #9e0f15}
+@media (max-width:1000px){html body .nav{justify-content:safe center!important;padding-top:90px;padding-bottom:40px}}
+
+/* moving band: solid sentence-case text, bold + regular, no outlines */
+html body .fxrow{text-transform:none!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:clamp(48px,7.5vw,124px)!important;gap:.45em!important;align-items:center}
+html body .fxrow *{text-transform:none!important}
+html body .fxrow span{color:rgba(255,255,255,.42)!important;-webkit-text-stroke:0!important;white-space:nowrap}
+html body .fxrow span b{color:#fff;font-weight:700!important}
+html body .fxrow i{flex:0 0 auto;width:.22em;height:.22em;border-radius:50%;background:#9e0f15;display:inline-block}
+.fxband{padding:clamp(36px,6vw,80px) 0!important}
