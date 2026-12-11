@@ -51,7 +51,6 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  say.innerHTML='<div class="wrap"><span class="eyebrow">Who we are</span><p>A production house run by a film director. <span class="rg">The idea we pitch is the one that ends up on screen,</span> from the first frame to the final cut.</p></div>';
  hero.parentNode.insertBefore(say,hero.nextSibling);
  var sp=say.querySelector('p');(function wrapL(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='fxl';s.textContent=p;f.appendChild(s)}});n.replaceChild(f,c)}else if(c.nodeType===1)wrapL(c)})})(sp);
- gsap.to(sp.querySelectorAll('.fxl'),{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:say,start:'top 75%',end:'bottom 55%',scrub:true}});
  if(desk){
   var covers=['nile-aerial','cib-2','ward','efin','mks','amazon','barcode','share'];
   var pos=[[2,4,24,30],[30,2,40,17],[74,4,24,30],[2,37,24,26],[74,37,24,26],[2,67,24,30],[30,81,40,17],[74,67,24,30]];
@@ -72,6 +71,14 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  }
 }
 
+/* statement: held in the middle of the screen while its words light up one by one */
+var sayEl=d.querySelector('.fxsay');
+if(sayEl){var lw=sayEl.querySelectorAll('.fxl');
+ gsap.set(lw,{opacity:.12,filter:'blur(6px)',y:18});
+ var stl=gsap.timeline({scrollTrigger:desk?{trigger:sayEl,start:'center center',end:'+=130%',pin:true,scrub:.6,anticipatePin:1}:{trigger:sayEl,start:'top 80%',end:'bottom 40%',scrub:.6}});
+ stl.to(lw,{opacity:1,filter:'blur(0px)',y:0,ease:'power2.out',stagger:.12,duration:.5}).to({},{duration:.6});
+ gsap.from(sayEl.querySelector('.eyebrow'),{opacity:0,y:20,duration:.8,scrollTrigger:{trigger:sayEl,start:'top 80%',once:true}})}
+
 /* ===== project page hero ===== */
 var ph=d.querySelector('.phead');
 if(ph){var bg=ph.querySelector('.pbg'),pin=ph.querySelector('.pin');
@@ -85,7 +92,7 @@ $$('.pagehead .eyebrow,.pagehead .crumb,.pagehead .lead').forEach(function(x,i){
 /* ===== section headings: words rise as they arrive ===== */
 $$('main h2,.xserif').forEach(function(h){if(h.closest('.hero,.phead,.pagehead,.fxsay,.fxreel,.xfounder,dialog'))return;rise(h,h)});
 /* small text blocks */
-$$('main .eyebrow,main .lead,main .prose>*,.xfdesc,.xfside dl,.xmore,.ptext>*,.phd>*,.faq dt,.faq dd,.xrows li,.xcred li,.cta-band .cta>*,.aisteps li,.tl li,.drow,.pillar,.xchips').forEach(function(el){
+$$('main .eyebrow:not(.fxsay .eyebrow),main .lead,main .prose>*,.xfdesc,.xfside dl,.xmore,.ptext>*,.phd>*,.faq dt,.faq dd,.xrows li,.xcred li,.cta-band .cta>*,.aisteps li,.tl li,.drow,.pillar,.xchips').forEach(function(el){
  if(el.closest('.hero,.phead,.pagehead,.fxsay,.xstory'))return;
  gsap.from(el,{y:36,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 

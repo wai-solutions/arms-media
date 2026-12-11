@@ -47,9 +47,9 @@ html.fxleave .fxcurtain{transform-origin:50% 100%;transform:scaleY(1);transition
 .fxw>span{display:inline-block;will-change:transform}
 
 /* ---------- statement that lights up word by word ---------- */
-.fxsay{padding:clamp(90px,14vw,200px) 0;background:#0a0a0a}
+.fxsay{padding:clamp(90px,14vw,200px) 0;background:#0a0a0a;min-height:100vh;display:flex;align-items:center}.fxsay .wrap{width:100%}
 .fxsay p{font-size:clamp(28px,4.2vw,64px);line-height:1.18;font-weight:700;max-width:18em}
-.fxsay p .fxl{opacity:.14;transition:none}
+.fxsay p .fxl{display:inline-block;transition:none;will-change:opacity,filter,transform}
 .fxsay p .rg{font-weight:400}
 .fxsay .eyebrow{display:block;margin-bottom:28px}
 
