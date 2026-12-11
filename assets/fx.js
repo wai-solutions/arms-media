@@ -145,6 +145,9 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  }
 }
 
+
+/* sister companies rise in */
+$$('.eco').forEach(function(c,i){gsap.from(c,{y:60,opacity:0,duration:1,ease:'power3.out',delay:i*.12,scrollTrigger:{trigger:'.ecogrid',start:'top 85%',once:true}})});
 liquid(d.querySelector('.fxsay'),3);liquid(d.querySelector('.xstory'),2);
 /* statement: held in the middle of the screen while its words light up one by one */
 var sayEl=d.querySelector('.fxsay');
