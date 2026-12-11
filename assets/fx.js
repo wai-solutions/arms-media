@@ -235,9 +235,9 @@ var pv=null;$$('[data-img]').forEach(function(r){r.addEventListener('pointerente
 /* page head stills drift with the pointer and the scroll */
 $$('.phstack').forEach(function(st){var tiles=st.querySelectorAll('i');var ph=st.parentNode;
  gsap.to(st,{yPercent:-18,ease:'none',scrollTrigger:{trigger:ph,start:'top top',end:'bottom top',scrub:true}});
- gsap.from(tiles,{y:80,opacity:0,rotate:0,duration:1.3,ease:'expo.out',stagger:.12,delay:.6});
+ gsap.from(tiles,{y:80,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,delay:.6});
  ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  [].forEach.call(tiles,function(t,i){var k=(i+1)*12;gsap.to(t,{x:x*k,y:y*k,duration:.8,ease:'power3.out',overwrite:'auto'})})})});
+  [].forEach.call(tiles,function(t,i){var k=4+i*3;gsap.to(t,{x:x*k,y:y*k,duration:.9,ease:'power3.out',overwrite:'auto'})})})});
 $$('.phbg').forEach(function(bg){gsap.to(bg,{yPercent:12,ease:'none',scrollTrigger:{trigger:bg.parentNode,start:'top top',end:'bottom top',scrub:true}})});
 
 /* ===== play cursor and magnetic buttons ===== */

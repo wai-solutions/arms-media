@@ -540,3 +540,27 @@ html body .fxsay p{font-weight:600!important;letter-spacing:-.02em!important;lin
 html body .fxsay p .rg,html body .fxsay p .rg *{font-weight:400!important}
 html body .tagl{font-family:var(--pb)!important;text-transform:uppercase!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.55)!important;font-size:clamp(24px,2.6vw,40px)!important;line-height:1!important}
 .dlogo img{width:clamp(180px,18vw,280px)!important}
+
+/* ===== breathing room: wider side margins and more space between sections ===== */
+:root{--pad:clamp(24px,7vw,120px)!important;--w:1440px!important}
+html body .wrap{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+html body .top{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+.hero .hin.hx{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+.hxnow{left:var(--pad)!important}
+.phstack{right:var(--pad)!important}
+html body .sec,html body .xwork,html body .xclients,html body .fxreel,html body .cta-band{padding-top:clamp(90px,12vw,180px)!important;padding-bottom:clamp(90px,12vw,180px)!important}
+html body .xhead,html body .shead{margin-bottom:clamp(36px,5vw,72px)!important}
+html body .cap{padding-top:18px;display:flex;flex-direction:column;gap:8px}
+html body .cap .desc,html body .prose p,html body .lead{line-height:1.6;max-width:62ch}
+html body .grid,html body .lay,html body .wgrid,html body .indgrid{gap:clamp(24px,3vw,44px)!important}
+html body .xgrid{gap:clamp(16px,1.8vw,26px)!important}
+.fxtrack{padding:0 var(--pad)!important}
+.cstrip{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+@media (max-width:700px){:root{--pad:24px!important}}
+
+/* page-head pictures: tall portrait frames side by side (the "Three drops" style), no tilt or overlap */
+.phstack{display:flex!important;gap:14px;align-items:flex-start;width:clamp(300px,32vw,520px)!important;aspect-ratio:auto!important;top:50%!important;transform:translateY(-42%)!important}
+.phstack i{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;flex:1 1 0;width:auto!important;aspect-ratio:9/15!important;border-radius:16px!important;transform:none!important;border:0!important;box-shadow:0 30px 60px -28px rgba(0,0,0,.95)!important;background-size:cover;background-position:center}
+.phstack i:nth-child(2){margin-top:44px}
+.phstack i:nth-child(3){margin-top:-22px}
+@media (min-width:901px){.pagehead.phvis h1,.pagehead.phvis .lead{max-width:min(54%,720px)}}
