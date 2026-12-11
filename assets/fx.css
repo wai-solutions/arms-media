@@ -682,3 +682,10 @@ html body .ecotxt b{font-family:var(--pb)!important;text-transform:uppercase!imp
 /* v42 calm placeholder while a photo loads */
 .xcard img,.xfmedia img,.fxwall i,.indc img,.mstrip i,.mthumb{background-color:#18181b}
 .xeco .lsub{max-width:720px;margin:22px 0 44px!important;line-height:1.6}
+/* v44 logo-only group cards */
+html body .ecologo{aspect-ratio:auto;height:clamp(170px,16vw,240px)}
+html body .ecologo img{width:auto;max-width:56%;max-height:58%;object-fit:contain}
+html body .eco{border-radius:20px}
+html body .ecologo img{max-width:72%;max-height:86%}
+@media (max-width:700px){html body .ecogrid{grid-template-columns:1fr 1fr;gap:12px}html body .ecologo{height:120px}html body .ecologo img{max-width:88%;max-height:90%}html body .eco{border-radius:16px}}
+@media (max-width:700px){html body .ecologo img{max-width:100%;max-height:100%}}
