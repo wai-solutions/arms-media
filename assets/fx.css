@@ -475,3 +475,67 @@ html.fxq .faq>div.open dd{grid-template-rows:1fr;padding:0 0 22px!important}
 @media (prefers-reduced-motion:reduce){.phbg,.cstripin{animation:none}}
 @media (min-width:901px){.pagehead.phvis h1,.pagehead.phvis .lead{max-width:min(58%,760px)}.phstack{width:clamp(220px,22vw,340px)}}
 html body ol.svc h2{font-size:clamp(22px,2vw,30px)!important;line-height:1.15!important}
+
+/* ===== DRP9 project page ===== */
+.pdrp9{--lime:#b9d13c}
+.dhero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;background:#080808;isolation:isolate}
+.dglow{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 30%,rgba(185,209,60,.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(158,15,21,.25),transparent 60%)}
+.dhin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.dlogo{margin:18px 0 22px}
+.dlogo img{width:clamp(200px,22vw,340px);height:auto;display:block}
+.dtag{font-size:clamp(20px,1.9vw,28px);line-height:1.3;color:rgba(255,255,255,.75);max-width:22em;margin:0 0 30px}
+.dtag b{color:#fff;font-weight:700}
+.dcta{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:0}
+.dphones{display:flex;justify-content:center;gap:clamp(10px,1.4vw,20px);perspective:1200px}
+.dphone{flex:0 1 32%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#111;border:6px solid #1b1b1d;box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);position:relative}
+.dphone:nth-child(1){transform:translateY(40px) rotate(-4deg)}
+.dphone:nth-child(2){transform:translateY(-20px);border-color:var(--lime)}
+.dphone:nth-child(3){transform:translateY(50px) rotate(4deg)}
+.dphone video{width:100%;height:100%;object-fit:cover;display:block}
+.dfacts{display:grid;gap:0;margin-top:22px;border-top:1px solid #242427}
+.dfacts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #242427}
+.dfacts dt{color:rgba(255,255,255,.55);font-size:14px!important}.dfacts dd{margin:0;font-weight:600}
+.dfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.dfilm .vtile{aspect-ratio:9/15;border-radius:18px;overflow:hidden}
+.dfilm .vtile img{width:100%;height:100%;object-fit:cover}
+.dnum{margin:18px 0 4px;color:var(--lime);font-weight:700;font-size:14px}
+.dfilm h3{font-size:clamp(24px,2.2vw,34px)!important;margin:0 0 6px}
+.dfilm p{color:rgba(255,255,255,.7);margin:0}
+.dapp{background:#0d0d0e;border-top:1px solid #1d1d20;border-bottom:1px solid #1d1d20}
+.dapps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:10px}
+.dapps figure{margin:0;text-align:center}
+.dapps span{display:block;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:8px solid #1b1b1d;box-shadow:0 30px 60px -25px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;background:#fff}
+.dapps img{width:100%;height:100%;object-fit:cover;display:block}
+.dapps figure:hover span{transform:translateY(-10px);box-shadow:0 40px 70px -25px rgba(0,0,0,.95),0 0 0 2px var(--lime)}
+.dapps figcaption{margin-top:14px;font-weight:600;font-size:15px}
+.dsgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.dsgrid img{width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:14px;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.9)}
+.dsgrid img:nth-child(even){margin-top:40px}
+.dsgrid img:hover{transform:scale(1.04);filter:none}
+.dpal{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.dpal span{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid #2a2a2d;border-radius:999px;font-size:14px;font-weight:600}
+.dpal span::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+@media (max-width:900px){.dhin{grid-template-columns:1fr}.dhero{min-height:auto;padding-top:110px}.dphones{margin-top:20px}.dfgrid{grid-template-columns:1fr 1fr}.dfgrid .dfilm:last-child{grid-column:1/-1}.dapps{grid-template-columns:repeat(2,1fr)}.dsgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.dfgrid{grid-template-columns:1fr}.dphone{border-width:4px;border-radius:18px}}
+
+/* ===== one type system everywhere, matching the hero =====
+   Headings: Hanken Grotesk, capitals, tight, strong part + lighter grey part.
+   Text (labels, paragraphs, buttons, menu): Montserrat, sentence case. */
+html body main h1,html body main h1 *,html body main h2,html body main h2 *,html body main h3,html body main h3 *,
+html body .xserif,html body .xserif *,html body .fxsay p,html body .fxsay p *,html body .xcap b,html body .lcta2 b,html body .lctabar b{font-family:var(--pb)!important}
+html body main h1,html body main h2,html body main h3,html body .xserif{text-transform:uppercase!important;letter-spacing:-.02em!important;line-height:.95!important}
+html body main h1 *,html body main h2 *,html body main h3 *,html body .xserif *{text-transform:uppercase!important}
+html body main h1,html body main h2{font-weight:600!important}
+html body main h1 em,html body main h2 em,html body main h1 em *,html body main h2 em *,html body .xserif,html body .xserif *{font-weight:400!important}
+html body main h1 b,html body main h2 b,html body main h1 strong,html body main h2 strong{font-weight:700!important}
+html body main h2{font-size:clamp(34px,4.6vw,72px)!important}
+html body .pagehead h1,html body .pagehead h1.mid{font-size:clamp(44px,6.4vw,104px)!important;line-height:.92!important}
+html body main h3{font-weight:500!important;font-size:clamp(20px,1.8vw,28px)!important;line-height:1.05!important}
+html body .xfside h3,html body .dfilm h3{font-size:clamp(30px,3.2vw,52px)!important;font-weight:400!important}
+html body ol.svc h2,html body ol.svc h3{font-size:clamp(20px,1.7vw,26px)!important;font-weight:500!important;line-height:1.05!important}
+html body .askin h2,html body .askin h3{font-size:clamp(28px,3vw,46px)!important}
+html body .cta-band h2{font-size:clamp(40px,6vw,96px)!important}
+/* statement: same face, sentence case for reading, strong + regular */
+html body .fxsay p{font-weight:600!important;letter-spacing:-.02em!important;line-height:1.08!important;font-size:clamp(30px,4.4vw,70px)!important;text-transform:none!important}
+html body .fxsay p .rg,html body .fxsay p .rg *{font-weight:400!important}
+html body .tagl{font-family:var(--pb)!important;text-transform:uppercase!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.55)!important;font-size:clamp(24px,2.6vw,40px)!important;line-height:1!important}
