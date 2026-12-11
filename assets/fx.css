@@ -612,3 +612,39 @@ html body section.resec p.cmeta{left:auto!important;right:auto!important}
 }
 html body .rein .xplay.big.inl{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:52px!important;height:52px!important}
 html body .rein .btn.lg{min-height:52px}
+
+/* v35 splash */
+html.splash body::before{content:"";position:fixed;inset:0;background:#070708;z-index:9998}
+.fxsplash{position:fixed;inset:0;z-index:9999;background:#070708;display:flex;align-items:center;justify-content:center;transition:clip-path .9s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+.fxsplash.out{clip-path:inset(0 0 100% 0)}
+.fxsplash::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 55%,rgba(158,15,21,.35),transparent 70%);opacity:0;animation:spglow 1.6s ease .2s forwards}
+.fxsplash .spin{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fxsplash img{width:clamp(110px,16vw,170px);height:auto;opacity:0;transform:scale(.86);filter:blur(8px);animation:splogo 1s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.fxsplash p{margin:0;font:600 12px/1 var(--pb,inherit);text-transform:uppercase;letter-spacing:.32em;color:rgba(255,255,255,.6);opacity:0;animation:spfade .8s ease .7s forwards}
+.fxsplash i{display:block;width:clamp(120px,16vw,170px);height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;margin-top:6px}
+.fxsplash i b{display:block;height:100%;width:100%;background:#c41a21;transform:scaleX(0);transform-origin:left;animation:spbar 1.3s cubic-bezier(.6,0,.2,1) .4s forwards}
+.fxsplash.out .spin{transform:translateY(-40px);opacity:0;transition:.6s ease}
+@keyframes splogo{to{opacity:1;transform:none;filter:none}}@keyframes spfade{to{opacity:1}}@keyframes spbar{to{transform:none}}@keyframes spglow{to{opacity:1}}
+/* footer logo is a link home */
+.flogo{display:inline-block}.flogo img{transition:opacity .2s}.flogo:hover img{opacity:.75}
+/* text on the picture grid after the hero, phones */
+@media (max-width:900px){.fxnow{width:80vw}.fxnow b{font-size:clamp(26px,8vw,40px)!important;text-shadow:0 4px 30px rgba(0,0,0,.7)}.fxnow small{text-shadow:0 2px 12px rgba(0,0,0,.8)}}
+/* phone menu */
+@media (max-width:1000px){
+ .nav{justify-content:safe center!important;align-items:stretch!important;padding-left:var(--pad)!important;padding-right:var(--pad)!important;gap:6px!important}
+ .nav>a:not(.btn),.nav>.navdd>.navddb{display:flex!important;align-items:center;gap:16px;font-family:var(--pb)!important;font-weight:600!important;font-size:clamp(34px,10vw,52px)!important;line-height:1.1!important;text-transform:uppercase;letter-spacing:0!important;color:#fff!important;text-align:left;justify-content:flex-start;padding:6px 0;background:none;border:0}
+ .nav>.navdd{text-align:left}
+ .mthumb{flex:0 0 auto;display:block;width:clamp(64px,19vw,96px);height:clamp(34px,10vw,50px);border-radius:999px;background-size:cover;background-position:center;order:2}
+ .nav>a:not(.btn):nth-child(odd) .mthumb{order:0}
+ .navddb svg{order:3}
+ .top.open .nav>a:not(.btn),.top.open .nav>.navdd,.top.open .nav .more,.top.open .nav .mstrip,.top.open .nav .btn{opacity:0;transform:translateY(24px);animation:mrise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.08s + var(--i,6) * .06s)}
+ .nav .more{width:100%!important;text-align:left!important;margin-top:18px!important}
+ .nav .more a{justify-content:flex-start!important}
+ .mstrip{overflow:hidden;margin:18px calc(var(--pad) * -1) 8px;flex:0 0 auto}
+ .mstrip div{display:flex;gap:10px;width:max-content;animation:mmove 38s linear infinite}
+ .mstrip i{display:block;width:150px;height:96px;border-radius:14px;background-size:cover;background-position:center;flex:0 0 auto}
+ .nav .btn{align-self:flex-start}
+}
+@keyframes mrise{to{opacity:1;transform:none}}@keyframes mmove{to{transform:translateX(-50%)}}
+@media (max-width:1000px){.nav>.navdd{margin:0!important;padding:0!important;width:100%;display:block}.nav>.navdd>.navddb{margin:0!important;padding-left:0!important;padding-right:0!important;width:auto}}
+@media (max-width:1000px){html body .nav>a:not(.btn),html body .nav>.navdd>.navddb,html body .nav>a:not(.btn) *,html body .nav>.navdd>.navddb *{text-transform:uppercase!important}}

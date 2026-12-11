@@ -7,9 +7,35 @@ var desk=matchMedia('(min-width:901px)').matches;
 var $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
 var base=(d.querySelector('script[src*="assets/fx.js"]').getAttribute('src')||'').split('assets/fx.js')[0];
 
+
+/* splash: the ARMS logo opens the first visit of each session */
+if(root.classList.contains('splash')){
+ var sp0=d.createElement('div');sp0.className='fxsplash';sp0.setAttribute('aria-hidden','true');
+ sp0.innerHTML='<div class="spin"><img src="'+base+'assets/logo-mark.png" alt=""><p>Media Solutions</p><i><b></b></i></div>';
+ d.body.appendChild(sp0);try{sessionStorage.armsS=1}catch(e){}
+ setTimeout(function(){sp0.classList.add('out');root.classList.remove('splash')},1900);
+ setTimeout(function(){sp0.remove()},2900);
+}
+
+/* phone menu: hero-style picture capsules beside each link, and a moving strip of films */
+(function(){var nav=d.getElementById('nav');if(!nav||matchMedia('(min-width:1001px)').matches)return;
+ var pics={'work':'nile-aerial','industries':'mks','services':'ward','about':'yatfkron','contact':'share'};
+ [].slice.call(nav.children).forEach(function(el,i){var a=el.matches('a')?el:el.querySelector('.navddb');if(!a||a.classList.contains('btn'))return;
+  var k=a.textContent.trim().toLowerCase();if(!pics[k])return;var t=d.createElement('i');t.className='mthumb';t.setAttribute('aria-hidden','true');
+  t.style.backgroundImage='url('+base+'assets/cv/'+pics[k]+'.webp)';a.insertBefore(t,a.firstChild);el.style.setProperty('--i',i)});
+ var cv=['nile-night','cib-2','amazon','barcode','efin','jeep','khatahmar','htv','drp9-cover','elwagh'];
+ var st=d.createElement('div');st.className='mstrip';st.setAttribute('aria-hidden','true');
+ var row='';cv.concat(cv).forEach(function(c){row+='<i style="background-image:url('+base+'assets/cv/'+c+'.webp)"></i>'});
+ st.innerHTML='<div>'+row+'</div>';var cta=nav.querySelector('.btn');nav.insertBefore(st,cta);
+})();
+
+/* footer logo: back to the top of the homepage (smooth when already on it) */
+$$('a.flogo').forEach(function(a){a.addEventListener('click',function(e){var u=new URL(a.href,location.href);
+ if(u.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')){e.preventDefault();e.stopImmediatePropagation();
+  if(W.__lenis&&W.__lenis.scrollTo)W.__lenis.scrollTo(0,{duration:1.6});else W.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}},true)});
 /* curtain: every page opens with a wipe, internal links close with one */
 var cur=d.createElement('div');cur.className='fxcurtain';cur.setAttribute('aria-hidden','true');cur.innerHTML='<img src="'+base+'assets/logo-mark.png" alt="">';
-if(!still){if(d.visibilityState!=='hidden')d.body.appendChild(cur);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('fxready')})});
+if(!still){if(d.visibilityState!=='hidden'&&!root.classList.contains('splash'))d.body.appendChild(cur);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('fxready')})});
  setTimeout(function(){root.classList.add('fxready');setTimeout(function(){if(!root.classList.contains('fxleave'))cur.style.display='none'},1200)},60);
  d.addEventListener('click',function(e){if(e.target.closest('a[href]'))cur.style.display=''},true);
  W.addEventListener('pageshow',function(e){if(e.persisted){root.classList.remove('fxleave');root.classList.add('fxready')}});
@@ -40,7 +66,7 @@ $$('.rv').forEach(function(x){x.classList.remove('rv')});
 
 /* smooth scroll */
 var lenis=null;
-if(W.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+if(W.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});W.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
  d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;var t=d.querySelector(h);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.4})}});
  var lb=d.getElementById('lb');if(lb)new MutationObserver(function(){lb.open?lenis.stop():lenis.start()}).observe(lb,{attributes:true,attributeFilter:['open']})}
 
@@ -97,8 +123,8 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="" loading="lazy">';wall.appendChild(t)});
  hero.insertBefore(wall,stage.nextSibling);
  if(!desk){var pz=d.getElementById('hpause'),hf=hero.querySelector('.hxfoot');if(pz&&hf)hf.appendChild(pz)}
+ var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
  if(desk){
-  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
   ScrollTrigger.create({trigger:hero,start:'top top',end:'+=140%',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
   tl.to(hin,{yPercent:-30,opacity:0,ease:'power2.in',duration:.35},0)
@@ -114,7 +140,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
      .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.2,ease:'none',duration:.6},.15);
   [].slice.call(wall.children).forEach(function(t,i){var p=pos[i],cy=p[1]+p[3]/2-50;
    mtl.fromTo(t,{opacity:0,y:cy*7,scale:.9},{opacity:1,y:0,scale:1,ease:'power3.out',duration:.4},.35+i*.04)});
-  mtl.to({},{duration:.2});
+  mtl.fromTo(now,{opacity:0,y:20},{opacity:1,y:0,duration:.2},.62).to({},{duration:.2});
   ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
  }
 }
