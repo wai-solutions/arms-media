@@ -681,3 +681,4 @@ html body .ecotxt b{font-family:var(--pb)!important;text-transform:uppercase!imp
 
 /* v42 calm placeholder while a photo loads */
 .xcard img,.xfmedia img,.fxwall i,.indc img,.mstrip i,.mthumb{background-color:#18181b}
+.xeco .lsub{max-width:720px;margin:22px 0 44px!important;line-height:1.6}
