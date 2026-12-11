@@ -45,7 +45,8 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  ['.hposter','.hvid','.hshade'].forEach(function(s){var x=hero.querySelector(s);if(x)stage.appendChild(x)});hero.insertBefore(stage,hero.firstChild);
  var hin=hero.querySelector('.hin');
  gsap.from(split(hero.querySelector('h1')),{yPercent:115,duration:1.2,ease:'expo.out',stagger:.045,delay:.55});
- gsap.from(hero.querySelectorAll('.kick,.sub,.cta,.pill'),{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.9});
+ gsap.from(hero.querySelectorAll('.hxtop,.hxtag,.sub,.cta,.pill,.hxscroll'),{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.08,delay:1});
+ gsap.from(hero.querySelectorAll('.hth'),{width:0,marginLeft:0,marginRight:0,opacity:0,duration:1.3,ease:'expo.inOut',stagger:.15,delay:.9});
  /* statement after the hero lights up word by word */
  var say=d.createElement('section');say.className='fxsay';
  say.innerHTML='<div class="wrap"><span class="eyebrow">Who we are</span><p>A production house run by a film director. <span class="rg">The idea we pitch is the one that ends up on screen,</span> from the first frame to the final cut.</p></div>';
@@ -57,7 +58,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
   var wall=d.createElement('div');wall.className='fxwall';wall.setAttribute('aria-hidden','true');
   pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="">';wall.appendChild(t)});
   hero.insertBefore(wall,stage.nextSibling);
-  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span> <span>and counting</span></b>';hero.appendChild(now);
+  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
   tl.to(hin,{yPercent:-30,opacity:0,ease:'power2.in',duration:.35},0)
     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(22% 28% 22% 28% round 22px)',ease:'power2.inOut',duration:.6},.15)

@@ -122,3 +122,54 @@ html body .fxrow em{font-weight:700!important}
 .xcard:hover .xcap b{transform:translateY(-6px)}
 html body .xcap b *,html body .xfside h3 *,html body .phead h1 *,html body .xfid h2 *,html body .xftitle b *,html body .fxtrack span *,html body .fxnow b *,html body .xcard.xall b *,html body .fxrow *{text-transform:uppercase!important}
 html body .fnums b{font-size:clamp(52px,5.6vw,100px)!important}
+
+/* ===== v5: Pretty Bird display face (Hanken Grotesk, closest free match to Söhne) ===== */
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;font-display:swap;src:url(f/hanken-grotesk.woff2) format('woff2')}
+:root{--pb:'Hanken Grotesk','Montserrat',system-ui,sans-serif}
+/* display = Pretty Bird grotesk; text (eyebrows, paragraphs, buttons, nav, statement) stays Montserrat */
+html body main h1,html body main h1 *,html body main h2,html body main h2 *,html body .xserif,html body .xserif *{font-family:var(--pb)!important}
+html body main h2{font-weight:500!important;line-height:1!important;letter-spacing:-.015em!important}
+html body main h2 em,html body .xserif{font-weight:400!important}
+html body .pagehead h1{font-weight:500!important;line-height:.98!important;letter-spacing:-.02em!important}
+html body .pagehead h1 em{font-weight:400!important}
+
+/* ===== homepage hero: editorial, full-bleed, staggered lines with films inside the words ===== */
+.hero .hin.hx{position:relative;max-width:none;width:100%;padding:clamp(96px,12vh,140px) 4vw clamp(36px,6vh,64px);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,3vh,40px)}
+.hxtop{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:14px}
+html body .hxtop .kick,html body .hxloc{font-size:15px!important;font-weight:600!important;margin:0}
+.hxloc{color:rgba(255,255,255,.75)}
+html body h1.hxh{display:flex;flex-direction:column;margin:0;font-family:var(--pb)!important;font-weight:400!important;font-size:clamp(54px,8.4vw,168px)!important;line-height:.9!important;letter-spacing:-.02em!important;text-transform:uppercase!important}
+html body h1.hxh *{text-transform:uppercase!important}
+html body h1.hxh b{font-weight:700!important}
+.hxh .hl{display:block;white-space:nowrap}
+.hxh .l2{padding-left:11vw}
+.hxh .l3{align-self:flex-end;padding-right:2vw}
+.hth{display:inline-block;width:1.7em;height:.74em;border-radius:.37em;background:var(--img) center/cover no-repeat #222;vertical-align:.04em;margin:0 .14em;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset;transform-origin:50% 50%}
+.hth.wide{width:2.3em}
+.hxfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,80px);align-items:end}
+html body .hxtag{font-size:clamp(22px,2.3vw,38px)!important;line-height:1.12!important;color:#ff6b62;font-weight:400!important;margin:0}
+html body .hxtag b{font-weight:700!important;color:#fff}
+.hxside .sub{margin:0 0 20px;max-width:34em;color:rgba(255,255,255,.86)}
+.hxside .cta{margin:0 0 14px}
+.hxside .pill{margin:0}
+.hxscroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin:0}
+.hxscroll span{width:1px;height:42px;background:linear-gradient(#fff,transparent);transform-origin:50% 0;animation:hxs 1.8s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes hxs{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero .hpause{z-index:5}
+@media (max-width:900px){
+ .hero .hin.hx{padding:104px 22px 40px;justify-content:flex-end;gap:26px}
+ html body h1.hxh{font-size:clamp(40px,12.4vw,96px)!important}
+ .hxh .l2{padding-left:8vw}.hxh .l3{align-self:flex-start;padding-left:16vw;padding-right:0}
+ .hxfoot{grid-template-columns:1fr}.hxscroll{display:none}.hxloc{display:none}
+}
+
+/* ===== "now showing" text stays inside the center frame ===== */
+.fxnow{width:38vw!important;max-width:38vw!important}
+html body .fxnow b{font-size:clamp(26px,3.6vw,62px)!important;line-height:.95!important;white-space:normal}
+html body .fxnow b .pbk{display:block}
+.hth{background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#222}
+@media (max-width:900px){
+ html body h1.hxh{font-size:clamp(32px,10vw,90px)!important}
+ .hxh .l2{padding-left:5vw}.hxh .l3{padding-left:0}
+ .hth.wide{width:1.5em}
+}
