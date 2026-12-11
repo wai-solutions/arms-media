@@ -648,3 +648,19 @@ html.splash body::before{content:"";position:fixed;inset:0;background:#070708;z-
 @keyframes mrise{to{opacity:1;transform:none}}@keyframes mmove{to{transform:translateX(-50%)}}
 @media (max-width:1000px){.nav>.navdd{margin:0!important;padding:0!important;width:100%;display:block}.nav>.navdd>.navddb{margin:0!important;padding-left:0!important;padding-right:0!important;width:auto}}
 @media (max-width:1000px){html body .nav>a:not(.btn),html body .nav>.navdd>.navddb,html body .nav>a:not(.btn) *,html body .nav>.navdd>.navddb *{text-transform:uppercase!important}}
+
+/* v36 "800+ films" in the hero title type */
+html body .fxnow{width:min(760px,62vw);text-align:left}
+html body .fxnow .nwh{display:flex;flex-direction:column;margin:0;font-family:var(--pb)!important;font-weight:400!important;font-size:clamp(34px,4.6vw,84px)!important;line-height:.92!important;letter-spacing:-.02em!important;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+html body .fxnow .nwh,html body .fxnow .nwh *{text-transform:uppercase!important}
+html body .fxnow .nwh b{font-weight:700!important}
+html body .fxnow .nwh .l3{padding-left:1.4em}
+@media (max-width:900px){html body .fxnow{width:80vw}html body .fxnow .nwh{font-size:clamp(30px,10vw,52px)!important}html body .fxnow .nwh .l3{padding-left:.9em}}
+html body .fxnow .nwh .hl{display:block;white-space:nowrap}
+html body .fxnow .nwh b,html body .fxnow .nwh span{display:inline;font-family:var(--pb)!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+html body .fxnow .nwh .hl{display:block!important}
+html body .fxnow .nwh{font-size:clamp(30px,3.6vw,64px)!important}
+@media (max-width:900px){html body .fxnow{width:auto;left:12%;transform:translate(0,-50%)}html body .fxnow .nwh{font-size:clamp(28px,8.6vw,46px)!important}}
+@media (min-width:901px){html body .fxnow{width:auto;left:calc(28% + 48px);transform:translate(0,-50%)}}
+html body .fxnow .nwh .hl b{display:inline!important}
+html body .fxnow{width:max-content!important;max-width:none!important}html body .fxnow .nwh{display:block!important}

@@ -123,7 +123,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="" loading="lazy">';wall.appendChild(t)});
  hero.insertBefore(wall,stage.nextSibling);
  if(!desk){var pz=d.getElementById('hpause'),hf=hero.querySelector('.hxfoot');if(pz&&hf)hf.appendChild(pz)}
- var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
+ var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<p class="nwh"><span class="hl">Now showing</span><span class="hl"><b>800+</b> films</span><span class="hl l3">and counting.</span></p>';hero.appendChild(now);
  if(desk){
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
   ScrollTrigger.create({trigger:hero,start:'top top',end:'+=140%',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
