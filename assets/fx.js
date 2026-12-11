@@ -35,7 +35,7 @@ var pv2=$$('.dphone video');if(pv2.length&&'IntersectionObserver' in W){var vio=
 
 if(still||!W.gsap||!W.ScrollTrigger)return;
 root.classList.add('fx');if(fine)root.classList.add('fxt');
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
 $$('.rv').forEach(function(x){x.classList.remove('rv')});
 
 /* smooth scroll */
@@ -106,8 +106,11 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
    tl.fromTo(t,{opacity:0,x:cx*9,y:cy*9,scale:.85},{opacity:1,x:0,y:0,scale:1,ease:'power3.out',duration:.45},.3+i*.025)});
   tl.fromTo(now,{opacity:0,y:20},{opacity:1,y:0,duration:.2},.72).to({},{duration:.15});
  }else{
-  gsap.to(stage.querySelectorAll('.hposter,.hvid'),{yPercent:18,scale:1.1,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
-  gsap.to(hin,{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  var mtl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=90%',scrub:.6,pin:true,anticipatePin:1}});
+  mtl.to(hin,{yPercent:-22,opacity:0,ease:'power2.in',duration:.45},0)
+     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(16% 7% 22% 7% round 22px)',ease:'power2.inOut',duration:.7},.15)
+     .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.2,ease:'none',duration:.7},.15)
+     .to({},{duration:.15});
   ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
  }
 }
@@ -117,7 +120,7 @@ liquid(d.querySelector('.fxsay'),3);liquid(d.querySelector('.xstory'),2);
 var sayEl=d.querySelector('.fxsay');
 if(sayEl){var lw=sayEl.querySelectorAll('.fxl');
  gsap.set(lw,{opacity:.12,filter:'blur(6px)',y:18});
- var stl=gsap.timeline({scrollTrigger:desk?{trigger:sayEl,start:'center center',end:'+=130%',pin:true,scrub:.6,anticipatePin:1}:{trigger:sayEl,start:'top 80%',end:'bottom 40%',scrub:.6}});
+ var stl=gsap.timeline({scrollTrigger:{trigger:sayEl,start:'center center',end:desk?'+=130%':'+=120%',pin:true,scrub:.6,anticipatePin:1}});
  stl.to(lw,{opacity:1,filter:'blur(0px)',y:0,ease:'power2.out',stagger:.12,duration:.5}).to({},{duration:.6});
  gsap.from(sayEl.querySelector('.eyebrow'),{opacity:0,y:20,duration:.8,scrollTrigger:{trigger:sayEl,start:'top 80%',once:true}})}
 
@@ -156,7 +159,7 @@ if(work){var reel=d.createElement('section');reel.className='fxreel';reel.setAtt
  reel.innerHTML='<div class="wrap"><p class="eyebrow">Every frame</p><h2>One team, <em>start to finish.</em></h2></div><div class="fxtrack">'+items.map(function(x){return '<a href="'+base+'work/'+x[2]+'/"><img src="'+base+'assets/cv/'+x[0]+'.webp" alt="Still from '+x[1]+'" loading="lazy"><span>'+x[1]+'</span></a>'}).join('')+'<a class="fxend" href="'+base+'work/"><span>See all our work &#8599;</span></a></div>';
  work.parentNode.insertBefore(reel,work.nextSibling);
  rise(reel.querySelector('h2'),reel);
- if(desk){var track=reel.querySelector('.fxtrack');var dist=function(){return Math.max(0,track.scrollWidth-innerWidth)};
+ if(true){var track=reel.querySelector('.fxtrack');var dist=function(){return Math.max(0,track.scrollWidth-innerWidth)};
   gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:reel,start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
   $$('img',track).forEach(function(im){gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:reel,start:'top top',end:function(){return '+='+dist()},scrub:true,invalidateOnRefresh:true}})})}}
 
