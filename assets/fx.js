@@ -159,8 +159,13 @@ if(fo){var pimg=fo.querySelector('.xfport img'),fimg=fo.querySelector('.xffilm i
  rise(fo.querySelector('h2'),fo,.4)}
 
 /* ===== count-ups ===== */
-$$('.num[data-to]').forEach(function(n){var to=+n.dataset.to,o={v:0};gsap.to(o,{v:to,duration:2,ease:'power2.out',scrollTrigger:{trigger:n,start:'top 90%',once:true},onUpdate:function(){n.textContent=Math.round(o.v)}})});
-$$('.xcred b').forEach(function(b){var m=b.textContent.match(/^(\d+)(\+?)$/);if(!m)return;var o={v:0};gsap.to(o,{v:+m[1],duration:1.8,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%',once:true},onUpdate:function(){b.textContent=Math.round(o.v)+m[2]}})});
+/* numbers count up from zero every time they come into view, scrolling down or back up */
+function countUp(el,to,suffix,dur){var o={v:0},tw=null;
+ function run(){if(tw)tw.kill();o.v=0;el.textContent='0'+suffix;tw=gsap.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)+suffix}})}
+ ScrollTrigger.create({trigger:el,start:'top 92%',end:'bottom 8%',onEnter:run,onEnterBack:run,onLeave:function(){if(tw)tw.kill();el.textContent='0'+suffix},onLeaveBack:function(){if(tw)tw.kill();el.textContent='0'+suffix}})}
+$$('.num[data-to]').forEach(function(n){countUp(n,+n.dataset.to,'',2)});
+$$('.xcred b').forEach(function(b){var m=b.textContent.match(/^(\d+)(\+?)$/);if(m)countUp(b,+m[1],m[2],1.8)});
+
 $$('.fnums>div').forEach(function(x,i){gsap.from(x,{y:60,opacity:0,duration:1.1,ease:'expo.out',delay:i*.08,scrollTrigger:{trigger:x,start:'top 90%',once:true}})});
 
 /* ===== client logos: tiles rise in ===== */
