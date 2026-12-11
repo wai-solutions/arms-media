@@ -228,16 +228,6 @@ var dps=$$('.dphone');if(dps.length){gsap.from(dps,{y:160,opacity:0,rotate:0,dur
  dh.addEventListener('pointermove',function(e){var r=dh.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dps.forEach(function(p,i){gsap.to(p,{x:x*(14+i*8),y:y*(10+i*6),duration:.9,ease:'power3.out',overwrite:'auto'})})})}
 $$('.dapps figure,.dsgrid img,.dfilm').forEach(function(el,i){gsap.from(el,{y:70,opacity:0,duration:1.1,ease:'expo.out',delay:(i%4)*.08,scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 
-/* ===== picture follows the pointer over service and guide rows ===== */
-var pv=null;$$('[data-img]').forEach(function(r){r.addEventListener('pointerenter',function(){if(!pv){pv=d.createElement('div');pv.className='fxprev';pv.setAttribute('aria-hidden','true');d.body.appendChild(pv)}pv.style.backgroundImage='url('+r.dataset.img+')';pv.classList.add('on')});
- r.addEventListener('pointerleave',function(){pv&&pv.classList.remove('on')});
- r.addEventListener('pointermove',function(e){if(!pv)return;pv.style.setProperty('--px',(e.clientX+28)+'px');pv.style.setProperty('--py',(e.clientY-120)+'px')})});
-/* page head stills drift with the pointer and the scroll */
-$$('.phstack').forEach(function(st){var tiles=st.querySelectorAll('i');var ph=st.parentNode;
- gsap.to(st,{yPercent:-18,ease:'none',scrollTrigger:{trigger:ph,start:'top top',end:'bottom top',scrub:true}});
- gsap.from(tiles,{y:80,opacity:0,duration:1.3,ease:'expo.out',stagger:.12,delay:.6});
- ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  [].forEach.call(tiles,function(t,i){var k=4+i*3;gsap.to(t,{x:x*k,y:y*k,duration:.9,ease:'power3.out',overwrite:'auto'})})})});
 $$('.phbg').forEach(function(bg){gsap.to(bg,{yPercent:12,ease:'none',scrollTrigger:{trigger:bg.parentNode,start:'top top',end:'bottom top',scrub:true}})});
 
 /* ===== play cursor and magnetic buttons ===== */

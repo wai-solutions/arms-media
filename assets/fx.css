@@ -564,3 +564,10 @@ html body .xgrid{gap:clamp(16px,1.8vw,26px)!important}
 .phstack i:nth-child(2){margin-top:44px}
 .phstack i:nth-child(3){margin-top:-22px}
 @media (min-width:901px){.pagehead.phvis h1,.pagehead.phvis .lead{max-width:min(54%,720px)}}
+/* rows show their picture in place, no floating */
+.fxprev{display:none!important}
+ol.svc li:has(.svthumb){display:grid!important;grid-template-columns:auto 132px 1fr;gap:20px;align-items:start}
+ol.svc .svthumb{display:block!important;width:132px;aspect-ratio:16/10;border-radius:10px;background-size:cover;background-position:center;margin-top:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ol.svc li:hover .svthumb{transform:scale(1.04)}
+@media (max-width:900px){ol.svc li:has(.svthumb){grid-template-columns:auto 96px 1fr;gap:14px}ol.svc .svthumb{width:96px}}
+@media (min-width:901px){.pagehead.phvis h1,.pagehead.phvis .lead{max-width:min(70%,900px)}}
