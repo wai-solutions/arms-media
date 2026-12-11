@@ -89,3 +89,36 @@ html.fxt .fxfilm,html.fxt .fxfilm *{cursor:none}
 html.fx .rv{opacity:1!important;transform:none!important}
 
 @media (prefers-reduced-motion:reduce){.fxcurtain,.fxcur{display:none}.fxsay p .fxl{opacity:1}}
+
+/* ---------- Pretty Bird layer: editorial grotesk for names, titles over pictures, numbers ---------- */
+:root{--pb:'Inter Tight','Montserrat',system-ui,sans-serif}
+html body .xcap b,html body .xcap b *,html body .phead h1,html body .phead h1 *,html body .xfside h3,html body .xfside h3 *,
+html body .xftitle b,html body .fxtrack span,html body .fxnow b,html body .fxnow b *,html body .fnums b,html body .fnums b *,
+html body .fxrow,html body .fxrow *,html body .cap h3,html body .cap h3 *,html body .xcard.xall b,html body .xcard.xall b *,html body .xfid h2,html body .xfid h2 *{font-family:var(--pb)!important}
+/* project names on pictures: big capitals, client bold, the rest regular */
+html body .xcap b{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(26px,2.6vw,44px)!important;line-height:.95!important;letter-spacing:-.01em!important}
+html body .xcap b .pbk{font-weight:700!important}
+html body .xcard.wide .xcap b{font-size:clamp(34px,4.4vw,72px)!important}
+html body .xcap small{font-size:14px!important;margin-top:6px}
+html body .xcard.xall b{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(26px,2.4vw,40px)!important;line-height:1!important}
+/* featured and project-page titles */
+html body .xfside h3{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(40px,4.4vw,72px)!important;line-height:.92!important;letter-spacing:-.01em!important}
+html body .phead h1{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(56px,10vw,170px)!important;line-height:.9!important;letter-spacing:-.015em!important}
+html body .cap h3{font-weight:500!important;font-size:clamp(20px,1.8vw,28px)!important;line-height:1.05!important}
+/* founder: name set like a director credit */
+html body .xfid h2{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(40px,4.4vw,74px)!important;line-height:.92!important;letter-spacing:-.01em!important}
+html body .xftitle b{text-transform:uppercase!important;font-style:normal!important;font-weight:400!important;font-size:clamp(30px,3.4vw,56px)!important;line-height:.95!important}
+/* reel names, now-showing card, big numbers, moving band */
+html body .fxtrack span{text-transform:uppercase!important;font-weight:400!important;font-size:clamp(22px,2vw,34px)!important;line-height:.95!important}
+html body .fxtrack .fxend span{font-size:clamp(26px,2.4vw,40px)!important}
+html body .fxnow b{font-weight:400!important;font-size:clamp(34px,4vw,64px)!important;line-height:1!important;text-transform:uppercase!important}
+html body .fxnow b span{font-weight:400!important;opacity:.75}
+html body .fxnow b .pbk{font-weight:700!important;opacity:1}
+html body .fnums b{font-weight:400!important;font-size:clamp(64px,8vw,140px)!important;line-height:.9!important;letter-spacing:-.02em!important}
+html body .fxrow{text-transform:uppercase!important;font-weight:400!important;letter-spacing:-.01em!important}
+html body .fxrow em{font-weight:700!important}
+/* hover: Pretty Bird style title lift */
+.xcap b{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.xcard:hover .xcap b{transform:translateY(-6px)}
+html body .xcap b *,html body .xfside h3 *,html body .phead h1 *,html body .xfid h2 *,html body .xftitle b *,html body .fxtrack span *,html body .fxnow b *,html body .xcard.xall b *,html body .fxrow *{text-transform:uppercase!important}
+html body .fnums b{font-size:clamp(52px,5.6vw,100px)!important}

@@ -57,7 +57,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
   var wall=d.createElement('div');wall.className='fxwall';wall.setAttribute('aria-hidden','true');
   pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="">';wall.appendChild(t)});
   hero.insertBefore(wall,stage.nextSibling);
-  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b>800+ films <span>and counting.</span></b>';hero.appendChild(now);
+  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span> <span>and counting</span></b>';hero.appendChild(now);
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
   tl.to(hin,{yPercent:-30,opacity:0,ease:'power2.in',duration:.35},0)
     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(22% 28% 22% 28% round 22px)',ease:'power2.inOut',duration:.6},.15)
