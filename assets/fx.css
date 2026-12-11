@@ -1,43 +1,91 @@
-/* fx: immersive layer — parallax, reveals, tilt, cursor. Loaded on every page. */
-.fxbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8f120e,#e0312b 60%,#ff8a83);z-index:200;pointer-events:none}
+/* fx v2 — cinematic scroll journey + Montserrat type system. Loaded on every page. */
 
-/* parallax pictures: the picture is a little larger than its frame and drifts inside it */
-html.fx .fxp{overflow:hidden}
-html.fx .fxp>img.fxi,html.fx .fxp>a>img.fxi,html.fx img.fxi{will-change:transform;transform:translate3d(0,var(--py,0px),0) scale(var(--ps,1.12))!important;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-html.fx .fxp:hover{--ps:1.17}
-html.fx .fxbg{will-change:transform;transform:translate3d(0,var(--py,0px),0) scale(var(--ps,1.15))!important}
-html.fx .fxfg{will-change:transform,opacity;transform:translate3d(var(--mx,0px),var(--py,0px),0);opacity:var(--fo,1)}
+/* ---------- type: Montserrat, sentence case, normal letter spacing, bold/regular contrast ---------- */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(f/montserrat.woff2) format('woff2')}
+html body,html body *:not(svg):not(path){font-family:'Montserrat','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+body{font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-weight:700!important;line-height:1.08!important}
+h1{font-size:clamp(40px,6.4vw,96px)!important}
+main h2,.xhead h2{font-size:clamp(32px,4.4vw,66px)!important}
+h1 em,h2 em,h3 em,.xserif,.xftitle b,.tagl,.lead em{font-style:normal!important;font-weight:400!important}
+.xserif{color:var(--red2);font-size:clamp(30px,4vw,60px)!important;line-height:1.08}
+.eyebrow,.kick,.crumb,.pline,dt,.xfside dt,.xrows span,.xcard.xall small,.who{font-weight:600!important;font-size:14px!important;font-style:normal!important}
+.btn,.xmore,.xchip,.xsend,button{font-weight:600!important}
+.xcap b,.xcard.xall b{font-weight:700!important;font-size:clamp(19px,1.7vw,25px)!important}
+.xcap small{font-weight:400}
+.fnums b,.xcred b{font-weight:700!important}
+.fxrow{font-weight:700!important}
+i.who{font-style:normal!important}
 
-/* reveals */
-html.fx .fxr{opacity:0;transform:translate3d(0,46px,0);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-html.fx .fxr.fxin{opacity:1;transform:none}
-html.fx .fxh{opacity:0;transform:translate3d(0,.6em,0) skewY(4deg);clip-path:inset(0 0 100% 0);transition:transform 1.2s cubic-bezier(.16,.8,.2,1),clip-path 1.2s cubic-bezier(.16,.8,.2,1),opacity .6s;transition-delay:var(--d,0ms)}
-html.fx .fxh.fxin{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}
-html.fx .fxz{opacity:0;transform:scale(.94);clip-path:inset(8% 8% 8% 8% round 18px);transition:opacity .9s,transform 1.4s cubic-bezier(.16,.8,.2,1),clip-path 1.4s cubic-bezier(.16,.8,.2,1);transition-delay:var(--d,0ms)}
-html.fx .fxz.fxin{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}
-/* the site's own older reveal is replaced by this one */
-html.fx .rv{opacity:1!important;transform:none!important}
+/* ---------- smooth scroll ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
 
-/* tilt cards with a soft light that follows the pointer */
-html.fxt .fxtilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
-html.fxt .fxtilt.fxon{transition:transform .12s linear}
-html.fxt .fxtilt::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%)}
-html.fxt .fxtilt.fxon::before{opacity:1}
+/* ---------- progress line + curtain ---------- */
+.fxbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8f120e,#e0312b 60%,#ff8a83);z-index:300;pointer-events:none}
+.fxcurtain{position:fixed;inset:0;z-index:400;background:#0a0a0a;pointer-events:none;display:flex;align-items:center;justify-content:center;transform-origin:50% 0}
+.fxcurtain img{width:84px;height:auto;opacity:.9}
+html.fxready .fxcurtain{transform:scaleY(0);transition:transform .9s cubic-bezier(.77,0,.18,1) .1s}
+html.fxready .fxcurtain img{opacity:0;transition:opacity .3s}
+html.fxleave .fxcurtain{transform-origin:50% 100%;transform:scaleY(1);transition:transform .6s cubic-bezier(.77,0,.18,1)}
 
-/* play cursor over films */
-.fxcur{position:fixed;left:0;top:0;z-index:150;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#e0312b;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transform:translate3d(var(--cx,-200px),var(--cy,-200px),0) scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0;mix-blend-mode:normal;box-shadow:0 10px 40px rgba(224,49,43,.45)}
+/* ---------- homepage hero: the film shrinks into a wall of films ---------- */
+.fxstage{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.fxstage>.hposter,.fxstage>.hvid{will-change:transform}
+.fxwall{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fxwall i{position:absolute;display:block;border-radius:18px;overflow:hidden;opacity:0;background:#111}
+.fxwall img{width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.hero .hin{z-index:3}
+.fxnow{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;width:min(560px,80vw)}
+.fxnow small{display:block;font-size:14px;font-weight:600;color:#ff6b62;margin-bottom:10px}
+.fxnow b{display:block;font-size:clamp(28px,3.4vw,52px);font-weight:700;line-height:1.05}
+.fxnow b span{font-weight:400}
+
+/* ---------- word reveals ---------- */
+.fxw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.fxw>span{display:inline-block;will-change:transform}
+
+/* ---------- statement that lights up word by word ---------- */
+.fxsay{padding:clamp(90px,14vw,200px) 0;background:#0a0a0a}
+.fxsay p{font-size:clamp(28px,4.2vw,64px);line-height:1.18;font-weight:700;max-width:18em}
+.fxsay p .fxl{opacity:.14;transition:none}
+.fxsay p .rg{font-weight:400}
+.fxsay .eyebrow{display:block;margin-bottom:28px}
+
+/* ---------- horizontal reel ---------- */
+.fxreel{position:relative;overflow:hidden;background:#000;padding:clamp(60px,8vw,110px) 0}
+.fxreel .wrap{margin-bottom:clamp(28px,4vw,48px)}
+.fxreel h2 em{color:var(--red2)}
+.fxtrack{display:flex;gap:20px;padding:0 max(24px,calc((100vw - 1168px)/2));will-change:transform}
+.fxtrack a{flex:0 0 auto;width:clamp(260px,34vw,560px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative;display:block;background:#111}
+.fxtrack a:nth-child(3n+2){width:clamp(220px,24vw,400px);aspect-ratio:4/5}
+.fxtrack img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
+.fxtrack span{position:absolute;left:18px;bottom:16px;z-index:2;font-weight:700;font-size:18px}
+.fxtrack a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75))}
+.fxtrack .fxend{display:flex;align-items:center;justify-content:center;border:1px solid #2e2e32;background:#0d0d0e;aspect-ratio:4/5;width:clamp(220px,24vw,400px)}
+.fxtrack .fxend span{position:static;font-size:clamp(22px,2vw,30px);text-align:center;padding:20px}
+.fxtrack .fxend::after{display:none}
+@media (max-width:900px){.fxreel .fxtrack{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.fxtrack a{scroll-snap-align:center;width:78vw}.fxtrack a:nth-child(3n+2),.fxtrack .fxend{width:62vw}}
+
+/* ---------- kinetic band ---------- */
+.fxband{overflow:hidden;padding:clamp(28px,5vw,64px) 0;border-top:1px solid #1d1d20;border-bottom:1px solid #1d1d20;background:#070708;user-select:none}
+.fxrow{display:flex;gap:.5em;white-space:nowrap;font-size:clamp(54px,10vw,160px);line-height:1;will-change:transform}
+.fxrow span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3)}
+.fxrow em{font-style:normal!important;font-weight:400!important;color:#e0312b}
+.fxrow+.fxrow span{-webkit-text-stroke:0;color:#fff}
+.fxrow+.fxrow em{color:transparent;-webkit-text-stroke:1.5px rgba(224,49,43,.75)}
+
+/* ---------- images ---------- */
+.fxm{overflow:hidden}
+.fxm img{will-change:transform}
+
+/* ---------- play cursor ---------- */
+.fxcur{position:fixed;left:0;top:0;z-index:250;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#e0312b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;pointer-events:none;transform:translate3d(var(--cx,-200px),var(--cy,-200px),0) scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0;box-shadow:0 10px 40px rgba(224,49,43,.45)}
 .fxcur.on{opacity:1;transform:translate3d(var(--cx),var(--cy),0) scale(1)}
 html.fxt .fxfilm,html.fxt .fxfilm *{cursor:none}
 
-/* kinetic band before the footer */
-.fxband{overflow:hidden;padding:clamp(28px,5vw,64px) 0;border-top:1px solid #1d1d20;border-bottom:1px solid #1d1d20;background:#070708;user-select:none}
-.fxrow{display:flex;gap:.6em;white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(54px,11vw,170px);line-height:.95;will-change:transform}
-.fxrow span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28)}
-.fxrow em{font-size:.86em;-webkit-text-stroke:0;color:#e0312b;padding:0 .1em}
-.fxrow+.fxrow span{-webkit-text-stroke:0;color:#fff}
-.fxrow+.fxrow em{color:transparent;-webkit-text-stroke:1.5px rgba(224,49,43,.7)}
+/* the site's own older reveal is replaced */
+html.fx .rv{opacity:1!important;transform:none!important}
 
-/* magnetic buttons */
-html.fxt .fxmag{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-
-@media (prefers-reduced-motion:reduce){html.fx .fxr,html.fx .fxh,html.fx .fxz{opacity:1!important;transform:none!important;clip-path:none!important}.fxcur{display:none}html.fx img.fxi,html.fx .fxbg{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.fxcurtain,.fxcur{display:none}.fxsay p .fxl{opacity:1}}
