@@ -253,3 +253,14 @@ html body .lq .eyebrow{color:#fff!important;opacity:.85}
 .lc:hover .lf.lt{background:linear-gradient(135deg,#3a0407,#120203)}
 .lc:hover .lf.lt span{color:#fff}
 .lc:hover .lf img.c{transform:translateY(-9px) scale(.9)!important}
+
+/* ===== v9: clean button finish — solid deep red, subtle vertical shade, crisp edge ===== */
+
+:root{--btn:linear-gradient(180deg,#b3151c 0%,#960f15 100%);--btnh:linear-gradient(180deg,#c2181f 0%,#a51118 100%)}
+html body .btn.red,html body .xsend,html body .xchip.on{background:var(--btn)!important;background-origin:border-box!important;background-clip:border-box!important;border:0!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -10px rgba(0,0,0,.9)!important;filter:none!important}
+html body .btn.red::after{display:none!important}
+html body .btn.red:hover,html body .xsend:hover{background:var(--btnh)!important;filter:none!important}
+html body .btn.red:active,html body .xsend:active{background:#8a0d13!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)!important}
+html body .btn.red:focus-visible,html body .xsend:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.xplay:hover,.xplay:focus-visible,.xffilm:hover .xplay,.xcard:hover .xplay,html body .card .watch:hover,html body .vtile .watch:hover,html body .watch.big:hover{background:#a51118!important;border-color:#a51118!important}
+.fxcur{background:#a51118!important;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)!important}
