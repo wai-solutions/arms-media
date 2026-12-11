@@ -600,3 +600,15 @@ html body .resec .cmeta{padding:0 var(--pad) 28px!important;margin:0}
 @media (max-width:900px){html body h1.hxh{font-size:clamp(32px,10vw,86px)!important}.hxh .l2{padding-left:0!important}.hxh .l3{padding-left:6vw!important}}
 html body section.resec p.cmeta{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
 html body section.resec p.cmeta{left:auto!important;right:auto!important}
+
+/* v34 phones: picture grid around the film, round pause icon beside the tagline, aligned play */
+@media (max-width:900px){
+ .fxwall i{border-radius:14px}
+ .hxfoot{position:relative}
+ html body .hero .hxfoot .hpause{position:absolute!important;top:2px!important;right:0!important;bottom:auto!important;left:auto!important;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:0!important;color:transparent;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5)}
+ .hero .hxfoot .hpause::before{content:"";width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+ .hero .hxfoot .hpause[aria-pressed="true"]::before{width:0;height:0;border:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+ .hxtag{padding-right:60px}
+}
+html body .rein .xplay.big.inl{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:52px!important;height:52px!important}
+html body .rein .btn.lg{min-height:52px}

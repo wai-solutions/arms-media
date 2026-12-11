@@ -90,12 +90,14 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  say.innerHTML='<div class="wrap"><span class="eyebrow">Who we are</span><p>A production house run by a film director. <span class="rg">The idea we pitch is the one that ends up on screen,</span> from the first frame to the final cut.</p></div>';
  hero.parentNode.insertBefore(say,hero.nextSibling);
  var sp=say.querySelector('p');(function wrapL(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(d.createTextNode(p));else{var s=d.createElement('span');s.className='fxl';s.textContent=p;f.appendChild(s)}});n.replaceChild(f,c)}else if(c.nodeType===1)wrapL(c)})})(sp);
+ var covers=['nile-aerial','cib-2','ward','efin','mks','amazon','barcode','share'];
+ var pos=desk?[[2,4,24,30],[30,2,40,17],[74,4,24,30],[2,37,24,26],[74,37,24,26],[2,67,24,30],[30,81,40,17],[74,67,24,30]]
+  :[[4,11,44,18],[52,11,44,18],[4,71,28,17],[36,71,28,17],[68,71,28,17]];
+ var wall=d.createElement('div');wall.className='fxwall';wall.setAttribute('aria-hidden','true');
+ pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="" loading="lazy">';wall.appendChild(t)});
+ hero.insertBefore(wall,stage.nextSibling);
+ if(!desk){var pz=d.getElementById('hpause'),hf=hero.querySelector('.hxfoot');if(pz&&hf)hf.appendChild(pz)}
  if(desk){
-  var covers=['nile-aerial','cib-2','ward','efin','mks','amazon','barcode','share'];
-  var pos=[[2,4,24,30],[30,2,40,17],[74,4,24,30],[2,37,24,26],[74,37,24,26],[2,67,24,30],[30,81,40,17],[74,67,24,30]];
-  var wall=d.createElement('div');wall.className='fxwall';wall.setAttribute('aria-hidden','true');
-  pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="">';wall.appendChild(t)});
-  hero.insertBefore(wall,stage.nextSibling);
   var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<small>Now showing</small><b><span class="pbk">800+ films</span><span>and counting</span></b>';hero.appendChild(now);
   var tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=140%',scrub:.8,pin:true,anticipatePin:1}});
   ScrollTrigger.create({trigger:hero,start:'top top',end:'+=140%',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
@@ -106,11 +108,13 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
    tl.fromTo(t,{opacity:0,x:cx*9,y:cy*9,scale:.85},{opacity:1,x:0,y:0,scale:1,ease:'power3.out',duration:.45},.3+i*.025)});
   tl.fromTo(now,{opacity:0,y:20},{opacity:1,y:0,duration:.2},.72).to({},{duration:.15});
  }else{
-  var mtl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=90%',scrub:.6,pin:true,anticipatePin:1}});
-  mtl.to(hin,{yPercent:-22,opacity:0,ease:'power2.in',duration:.45},0)
-     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(16% 7% 22% 7% round 22px)',ease:'power2.inOut',duration:.7},.15)
-     .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.2,ease:'none',duration:.7},.15)
-     .to({},{duration:.15});
+  var mtl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=130%',scrub:.6,pin:true,anticipatePin:1}});
+  mtl.to(hin,{yPercent:-22,opacity:0,ease:'power2.in',duration:.35},0)
+     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(31% 4% 31% 4% round 16px)',ease:'power2.inOut',duration:.6},.15)
+     .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.2,ease:'none',duration:.6},.15);
+  [].slice.call(wall.children).forEach(function(t,i){var p=pos[i],cy=p[1]+p[3]/2-50;
+   mtl.fromTo(t,{opacity:0,y:cy*7,scale:.9},{opacity:1,y:0,scale:1,ease:'power3.out',duration:.4},.35+i*.04)});
+  mtl.to({},{duration:.2});
   ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:function(){W.__heroRestart&&W.__heroRestart()},onLeave:function(){hv&&hv.pause()}});
  }
 }
