@@ -103,7 +103,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
     .fromTo(stage,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(22% 28% 22% 28% round 22px)',ease:'power2.inOut',duration:.6},.15)
     .to(stage.querySelectorAll('.hposter,.hvid'),{scale:1.25,ease:'none',duration:.6},.15);
   [].slice.call(wall.children).forEach(function(t,i){var p=pos[i],cx=p[0]+p[2]/2-50,cy=p[1]+p[3]/2-50;
-   tl.fromTo(t,{opacity:0,x:cx*9,y:cy*9,scale:.7,rotate:cx>0?6:-6},{opacity:1,x:0,y:0,scale:1,rotate:0,ease:'power3.out',duration:.45},.3+i*.025)});
+   tl.fromTo(t,{opacity:0,x:cx*9,y:cy*9,scale:.85},{opacity:1,x:0,y:0,scale:1,ease:'power3.out',duration:.45},.3+i*.025)});
   tl.fromTo(now,{opacity:0,y:20},{opacity:1,y:0,duration:.2},.72).to({},{duration:.15});
  }else{
   gsap.to(stage.querySelectorAll('.hposter,.hvid'),{yPercent:18,scale:1.1,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
@@ -223,9 +223,8 @@ if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ScrollTrigger.refresh()}
 
 if(!fine)return;
 /* DRP9 page: phones fan in, app screens and stills rise */
-var dps=$$('.dphone');if(dps.length){gsap.from(dps,{y:160,opacity:0,rotate:0,duration:1.4,ease:'expo.out',stagger:.12,delay:.4});
- var dh=d.querySelector('.dhero');gsap.to('.dphones',{yPercent:-10,ease:'none',scrollTrigger:{trigger:dh,start:'top top',end:'bottom top',scrub:true}});
- dh.addEventListener('pointermove',function(e){var r=dh.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dps.forEach(function(p,i){gsap.to(p,{x:x*(14+i*8),y:y*(10+i*6),duration:.9,ease:'power3.out',overwrite:'auto'})})})}
+var dps=$$('.dphone');if(dps.length){gsap.from(dps,{y:120,opacity:0,duration:1.4,ease:'expo.out',stagger:.12,delay:.4});
+ var dh=d.querySelector('.dhero');gsap.to('.dphones',{yPercent:-10,ease:'none',scrollTrigger:{trigger:dh,start:'top top',end:'bottom top',scrub:true}})}
 $$('.dapps figure,.dsgrid img,.dfilm').forEach(function(el,i){gsap.from(el,{y:70,opacity:0,duration:1.1,ease:'expo.out',delay:(i%4)*.08,scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 
 $$('.phbg').forEach(function(bg){gsap.to(bg,{yPercent:12,ease:'none',scrollTrigger:{trigger:bg.parentNode,start:'top top',end:'bottom top',scrub:true}})});

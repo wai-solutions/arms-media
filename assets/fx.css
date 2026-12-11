@@ -571,3 +571,7 @@ ol.svc .svthumb{display:block!important;width:132px;aspect-ratio:16/10;border-ra
 ol.svc li:hover .svthumb{transform:scale(1.04)}
 @media (max-width:900px){ol.svc li:has(.svthumb){grid-template-columns:auto 96px 1fr;gap:14px}ol.svc .svthumb{width:96px}}
 @media (min-width:901px){.pagehead.phvis h1,.pagehead.phvis .lead{max-width:min(70%,900px)}}
+/* DRP9 phones: upright, clean, like the "Three drops" cards */
+.dphone,.dphone:nth-child(1),.dphone:nth-child(2),.dphone:nth-child(3){transform:none!important;border:0!important;border-radius:18px!important;box-shadow:0 30px 60px -28px rgba(0,0,0,.95)!important}
+.dphone:nth-child(2){margin-top:-40px}
+.dphones{align-items:center}
