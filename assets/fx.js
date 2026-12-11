@@ -22,10 +22,10 @@ if(root.classList.contains('splash')){
  var pics={'work':'nile-aerial','industries':'mks','services':'ward','about':'yatfkron','contact':'share'};
  [].slice.call(nav.children).forEach(function(el,i){var a=el.matches('a')?el:el.querySelector('.navddb');if(!a||a.classList.contains('btn'))return;
   var k=a.textContent.trim().toLowerCase();if(!pics[k])return;var t=d.createElement('i');t.className='mthumb';t.setAttribute('aria-hidden','true');
-  t.style.backgroundImage='url('+base+'assets/cv/'+pics[k]+'.webp)';a.insertBefore(t,a.firstChild);el.style.setProperty('--i',i)});
+  t.style.backgroundImage='url('+base+'assets/cv/'+pics[k]+'-800.webp)';a.insertBefore(t,a.firstChild);el.style.setProperty('--i',i)});
  var cv=['nile-night','cib-2','amazon','barcode','efin','jeep','khatahmar','htv','drp9-cover','elwagh'];
  var st=d.createElement('div');st.className='mstrip';st.setAttribute('aria-hidden','true');
- var row='';cv.concat(cv).forEach(function(c){row+='<i style="background-image:url('+base+'assets/cv/'+c+'.webp)"></i>'});
+ var row='';cv.concat(cv).forEach(function(c){row+='<i style="background-image:url('+base+'assets/cv/'+c+'-800.webp)"></i>'});
  st.innerHTML='<div>'+row+'</div>';var cta=nav.querySelector('.btn');nav.insertBefore(st,cta);
 })();
 
@@ -33,6 +33,13 @@ if(root.classList.contains('splash')){
 $$('a.flogo').forEach(function(a){a.addEventListener('click',function(e){var u=new URL(a.href,location.href);
  if(u.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')){e.preventDefault();e.stopImmediatePropagation();
   if(W.__lenis&&W.__lenis.scrollTo)W.__lenis.scrollTo(0,{duration:1.6});else W.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}},true)});
+
+/* load every photo in the background right after the page opens, so they are ready before the visitor scrolls to them */
+(function(){function warm(){var imgs=$$('img[loading="lazy"]'),i=0;
+ (function next(){var batch=imgs.slice(i,i+6);i+=6;if(!batch.length)return;var left=batch.length;
+  batch.forEach(function(im){im.loading='eager';if(im.complete){if(--left===0)next()}else{var f=function(){if(--left===0)next()};im.addEventListener('load',f,{once:true});im.addEventListener('error',f,{once:true})}})})();
+ $$('[style*="background-image"]').forEach(function(el){var m=/url\((['"]?)([^'")]+)\1\)/.exec(el.getAttribute('style'));if(m){var p=new Image();p.decoding='async';p.src=m[2]}})}
+ if(d.readyState==='complete')setTimeout(warm,300);else W.addEventListener('load',function(){setTimeout(warm,300)})})();
 /* curtain: every page opens with a wipe, internal links close with one */
 var cur=d.createElement('div');cur.className='fxcurtain';cur.setAttribute('aria-hidden','true');cur.innerHTML='<img src="'+base+'assets/logo-mark.png" alt="">';
 if(!still){if(d.visibilityState!=='hidden'&&!root.classList.contains('splash'))d.body.appendChild(cur);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('fxready')})});
@@ -120,7 +127,7 @@ if(hero){var stage=d.createElement('div');stage.className='fxstage';
  var pos=desk?[[2,4,24,30],[30,2,40,17],[74,4,24,30],[2,37,24,26],[74,37,24,26],[2,67,24,30],[30,81,40,17],[74,67,24,30]]
   :[[4,11,44,18],[52,11,44,18],[4,71,28,17],[36,71,28,17],[68,71,28,17]];
  var wall=d.createElement('div');wall.className='fxwall';wall.setAttribute('aria-hidden','true');
- pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'.webp" alt="" loading="lazy">';wall.appendChild(t)});
+ pos.forEach(function(p,i){var t=d.createElement('i');t.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%';t.innerHTML='<img src="'+base+'assets/cv/'+covers[i]+'-800.webp" alt="" decoding="async">';wall.appendChild(t)});
  hero.insertBefore(wall,stage.nextSibling);
  if(!desk){var pz=d.getElementById('hpause'),hf=hero.querySelector('.hxfoot');if(pz&&hf)hf.appendChild(pz)}
  var now=d.createElement('div');now.className='fxnow';now.setAttribute('aria-hidden','true');now.innerHTML='<p class="nwh"><span class="hl">Now showing</span><span class="hl"><b>800+</b> films</span><span class="hl l3">and counting.</span></p>';hero.appendChild(now);

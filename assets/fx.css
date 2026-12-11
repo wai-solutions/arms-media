@@ -678,3 +678,6 @@ html body .fxnow{width:max-content!important;max-width:none!important}html body 
 .ecotxt b{font-family:var(--pb);font-weight:600;font-size:clamp(20px,1.8vw,28px);text-transform:uppercase;color:#0b0b0c;letter-spacing:-.01em}
 @media (max-width:700px){.ecogrid{grid-template-columns:1fr}.ecotxt{padding:16px 20px}}
 html body .ecotxt b{font-family:var(--pb)!important;text-transform:uppercase!important;font-weight:600!important}html body .ecotxt small{text-transform:uppercase!important}@media (min-width:701px){.ecologo{aspect-ratio:16/6.5}}
+
+/* v42 calm placeholder while a photo loads */
+.xcard img,.xfmedia img,.fxwall i,.indc img,.mstrip i,.mthumb{background-color:#18181b}
