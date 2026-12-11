@@ -9,7 +9,9 @@ var base=(d.querySelector('script[src*="assets/fx.js"]').getAttribute('src')||''
 
 /* curtain: every page opens with a wipe, internal links close with one */
 var cur=d.createElement('div');cur.className='fxcurtain';cur.setAttribute('aria-hidden','true');cur.innerHTML='<img src="'+base+'assets/logo-mark.png" alt="">';
-if(!still){d.body.appendChild(cur);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('fxready')})});
+if(!still){if(d.visibilityState!=='hidden')d.body.appendChild(cur);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('fxready')})});
+ setTimeout(function(){root.classList.add('fxready');setTimeout(function(){if(!root.classList.contains('fxleave'))cur.style.display='none'},1200)},60);
+ d.addEventListener('click',function(e){if(e.target.closest('a[href]'))cur.style.display=''},true);
  W.addEventListener('pageshow',function(e){if(e.persisted){root.classList.remove('fxleave');root.classList.add('fxready')}});
  d.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('data-v')||a.hasAttribute('download'))return;
   var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
