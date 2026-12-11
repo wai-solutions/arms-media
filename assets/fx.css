@@ -264,3 +264,57 @@ html body .btn.red:active,html body .xsend:active{background:#8a0d13!important;b
 html body .btn.red:focus-visible,html body .xsend:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .xplay:hover,.xplay:focus-visible,.xffilm:hover .xplay,.xcard:hover .xplay,html body .card .watch:hover,html body .vtile .watch:hover,html body .watch.big:hover{background:#a51118!important;border-color:#a51118!important}
 .fxcur{background:#a51118!important;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)!important}
+
+/* ===== v10: less red. Red only for buttons, small labels and tiny accents ===== */
+html body main h2 em,html body .xserif,html body .pagehead h1 em,html body .hxtag,
+html body main h2 em .fxw>span,html body .xserif .fxw>span,html body .pagehead h1 em .fxw>span,html body .hxtag .fxw>span{background:none!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important;color:rgba(255,255,255,.55)!important}
+html body .hxtag b{-webkit-text-fill-color:#fff!important}
+.eyebrow,.kick,.xftitle .eyebrow,.cl b{color:#cf2027!important}
+/* text links: white with a thin deep-red underline */
+html body .wp,html body .xmore,html body .more,html body a.lnk{color:#fff!important;text-decoration:none;border-bottom:1px solid #9e0f15!important;padding-bottom:2px;transition:border-color .2s,color .2s}
+html body .wp:hover,html body .xmore:hover{border-bottom-color:#fff!important}
+/* liquid gradient only behind the statement and the brief form, and dimmer */
+.lq>.lqbg{opacity:.5}
+.pagehead.lq>.lqbg,.pagehead.lq>.lqgr,.nums.lq>.lqbg,.nums.lq>.lqgr,.fxband.lq>.lqbg,.fxband.lq>.lqgr{display:none}
+.pagehead.lq,.nums.lq,.fxband.lq{background:#0b0b0c!important}
+html body .lq h1 em,html body .lq h2 em,html body .lq h1 em .fxw>span,html body .lq h2 em .fxw>span{-webkit-text-fill-color:rgba(255,255,255,.6)!important}
+.fxrow em{color:rgba(255,255,255,.55)!important}
+.fxrow+.fxrow em{-webkit-text-stroke:1.5px rgba(255,255,255,.35)!important}
+/* bottom "Have a story to tell?" band on inner pages: dark, readable */
+html body .cta-band{background:#0b0b0c!important;border-top:1px solid #1d1d20}
+html body .cta-band em,html body .cta-band em *{color:rgba(255,255,255,.55)!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important;background:none!important}
+html body .cta-band .lead{color:rgba(255,255,255,.8)!important}
+html body .cta-band .btn.ghost{border-color:rgba(255,255,255,.5)!important}
+/* the old dashed "Your turn" box becomes a live card */
+html body .askin{--mx:50%;--my:50%;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;background:#111012!important;padding:clamp(28px,4vw,48px)!important;min-height:280px;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1);isolation:isolate}
+html body .askin::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(480px circle at var(--mx) var(--my),rgba(158,15,21,.42),transparent 65%);opacity:.35;transition:opacity .4s}
+html body .askin::after{content:"";position:absolute;inset:-1px;z-index:-2;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#c41a21 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+html body .askin:hover{border-color:rgba(196,26,33,.35)!important;transform:translateY(-4px)}
+html body .askin:hover::before{opacity:1}
+html body .askin:hover::after{opacity:1;animation:askspin 3s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes askspin{to{--ang:360deg}}
+html body .askin h2,html body .askin h3{font-size:clamp(28px,3.2vw,48px)!important}
+
+/* ===== logos: every client on show; cards turn to their colour side ===== */
+.lgrid.all .lc{display:block!important}
+.lgrid.all .lf.front{background:transparent}
+.lgrid.all .lf.back{background:#f4f1ec}
+.lgrid.all .lf.back.lt{background:linear-gradient(135deg,#2a0306,#0f0203)}
+.lgrid.all .lf.back span{opacity:1;transform:none;color:#3a0407}
+.lgrid.all .lf.back.lt span{color:#fff}
+.lgrid.all .lf img.c{opacity:1;transform:translateY(-8px) scale(.9)}
+.lgrid.all .lf img.w{opacity:.82}
+.lgrid.all .lc:hover .lcard,.lgrid.all .lcard.fl{transform:rotateX(180deg)}
+.lgrid.all .lc:hover .lf{background:inherit}
+.lgrid.all .lc:hover .lf.back{background:#f4f1ec}.lgrid.all .lc:hover .lf.back.lt{background:linear-gradient(135deg,#2a0306,#0f0203)}
+.lcta{grid-column:span 2;display:flex!important;align-items:center;justify-content:center;text-align:center;color:#fff;transition:background .35s}
+.lcta span{display:flex;flex-direction:column;gap:6px}
+.lcta small{font-size:14px;color:rgba(255,255,255,.6)}
+.lcta b{font-size:clamp(18px,1.6vw,24px);font-weight:700}
+.lcta i{font-style:normal;display:inline-block;transition:transform .3s}
+.lcta:hover{background:#9e0f15}.lcta:hover i{transform:translateX(6px)}
+@media (max-width:1100px){.lgrid.all .lc:nth-child(n+17){display:block!important}}
+@media (max-width:700px){.lgrid.all .lc:nth-child(n+13){display:block!important}.lcta{grid-column:span 3}}
+html body .cl b{color:#fff!important}
+html body .wp{display:inline-flex!important;width:auto!important;align-self:flex-start}
