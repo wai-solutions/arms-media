@@ -23,6 +23,13 @@ $$('.navdd').forEach(function(dd){var b=dd.querySelector('.navddb');
  d.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
  dd.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})});
 
+/* questions open and close */
+var fq=$$('.faq>div');if(fq.length){root.classList.add('fxq');fq.forEach(function(it,i){var dt=it.querySelector('dt'),dd=it.querySelector('dd');if(!dt||!dd)return;
+ if(!dd.querySelector(':scope>span')){var sp=d.createElement('span');while(dd.firstChild)sp.appendChild(dd.firstChild);dd.appendChild(sp)}
+ dt.setAttribute('role','button');dt.setAttribute('tabindex','0');dt.setAttribute('aria-expanded',i===0?'true':'false');if(i===0)it.classList.add('open');
+ var tg=function(){var o=!it.classList.contains('open');it.classList.toggle('open',o);dt.setAttribute('aria-expanded',o);setTimeout(function(){W.ScrollTrigger&&ScrollTrigger.refresh()},450)};
+ dt.addEventListener('click',tg);dt.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})})}
+
 if(still||!W.gsap||!W.ScrollTrigger)return;
 root.classList.add('fx');if(fine)root.classList.add('fxt');
 gsap.registerPlugin(ScrollTrigger);
@@ -122,7 +129,7 @@ $$('.pagehead h1').forEach(function(h){gsap.from(split(h),{yPercent:115,duration
 $$('.pagehead .eyebrow,.pagehead .crumb,.pagehead .lead').forEach(function(x,i){gsap.from(x,{y:24,opacity:0,duration:1,ease:'power3.out',delay:.7+i*.08})});
 
 /* ===== section headings: words rise as they arrive ===== */
-$$('main h2,.xserif').forEach(function(h){if(h.closest('.hero,.phead,.pagehead,.fxsay,.fxreel,.xfounder,dialog'))return;rise(h,h)});
+$$('main h2,.xserif').forEach(function(h){if(h.closest('.hero,.phead,.pagehead,.fxsay,.fxreel,.xfounder,dialog,ol,ul,dl'))return;rise(h,h)});
 /* small text blocks */
 $$('main .eyebrow:not(.fxsay .eyebrow),main .lead,main .prose>*,.xfdesc,.xfside dl,.xmore,.ptext>*,.phd>*,.faq dt,.faq dd,.xrows li,.xcred li,.cta-band .cta>*,.aisteps li,.tl li,.drow,.pillar,.xchips').forEach(function(el){
  if(el.closest('.hero,.phead,.pagehead,.fxsay,.xstory'))return;
@@ -212,6 +219,18 @@ W.addEventListener('load',function(){ScrollTrigger.refresh()});
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ScrollTrigger.refresh()});
 
 if(!fine)return;
+/* ===== picture follows the pointer over service and guide rows ===== */
+var pv=null;$$('[data-img]').forEach(function(r){r.addEventListener('pointerenter',function(){if(!pv){pv=d.createElement('div');pv.className='fxprev';pv.setAttribute('aria-hidden','true');d.body.appendChild(pv)}pv.style.backgroundImage='url('+r.dataset.img+')';pv.classList.add('on')});
+ r.addEventListener('pointerleave',function(){pv&&pv.classList.remove('on')});
+ r.addEventListener('pointermove',function(e){if(!pv)return;pv.style.setProperty('--px',(e.clientX+28)+'px');pv.style.setProperty('--py',(e.clientY-120)+'px')})});
+/* page head stills drift with the pointer and the scroll */
+$$('.phstack').forEach(function(st){var tiles=st.querySelectorAll('i');var ph=st.parentNode;
+ gsap.to(st,{yPercent:-18,ease:'none',scrollTrigger:{trigger:ph,start:'top top',end:'bottom top',scrub:true}});
+ gsap.from(tiles,{y:80,opacity:0,rotate:0,duration:1.3,ease:'expo.out',stagger:.12,delay:.6});
+ ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  [].forEach.call(tiles,function(t,i){var k=(i+1)*12;gsap.to(t,{x:x*k,y:y*k,duration:.8,ease:'power3.out',overwrite:'auto'})})})});
+$$('.phbg').forEach(function(bg){gsap.to(bg,{yPercent:12,ease:'none',scrollTrigger:{trigger:bg.parentNode,start:'top top',end:'bottom top',scrub:true}})});
+
 /* ===== play cursor and magnetic buttons ===== */
 var c=d.createElement('div');c.className='fxcur';c.setAttribute('aria-hidden','true');c.textContent='Play';d.body.appendChild(c);
 function film(el){return el.querySelector('[data-v]')||(el.matches('[data-v]')?el:null)}
