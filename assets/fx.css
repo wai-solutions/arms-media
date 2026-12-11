@@ -539,3 +539,4 @@ html body .cta-band h2{font-size:clamp(40px,6vw,96px)!important}
 html body .fxsay p{font-weight:600!important;letter-spacing:-.02em!important;line-height:1.08!important;font-size:clamp(30px,4.4vw,70px)!important;text-transform:none!important}
 html body .fxsay p .rg,html body .fxsay p .rg *{font-weight:400!important}
 html body .tagl{font-family:var(--pb)!important;text-transform:uppercase!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.55)!important;font-size:clamp(24px,2.6vw,40px)!important;line-height:1!important}
+.dlogo img{width:clamp(180px,18vw,280px)!important}
