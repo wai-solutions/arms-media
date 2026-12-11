@@ -42,9 +42,17 @@ W.__liquid=liquid;
 /* hero film: plays as soon as the page opens, and starts again from the beginning every time you come back to it */
 var hv=d.getElementById('hvid');
 if(hv){if(!hv.getAttribute('src')&&hv.dataset.src){hv.src=hv.dataset.src}hv.preload='auto';hv.muted=true;hv.setAttribute('playsinline','');
- var restart=function(){if(hv.dataset.hold)return;try{hv.currentTime=0}catch(e){}var p=hv.play();if(p&&p.then)p.then(function(){hv.classList.add('on')}).catch(function(){})};
+ var mainSrc=hv.getAttribute('src');var restart=function(){if(hv.dataset.hold)return;if(hv.getAttribute('src')!==mainSrc){hv.src=mainSrc;$$('button.hth').forEach(function(x){x.classList.remove('on')});var nw=d.querySelector('.hxnow');if(nw)nw.classList.remove('on')}try{hv.currentTime=0}catch(e){}var p=hv.play();if(p&&p.then)p.then(function(){hv.classList.add('on')}).catch(function(){})};
  restart();hv.addEventListener('loadeddata',function(){if(hv.paused&&!hv.dataset.hold)restart()},{once:true});
- W.__heroRestart=restart}
+ W.__heroRestart=restart;
+ var hx=d.querySelector('.hin.hx');
+ if(hx&&d.querySelector('button.hth')){var hxNow=d.createElement('p');hxNow.className='hxnow';hxNow.setAttribute('aria-live','polite');hxNow.innerHTML='<i aria-hidden="true"></i><span></span><button type="button">Back to the showreel</button>';hx.appendChild(hxNow);
+  hxNow.querySelector('button').addEventListener('click',function(){delete hv.dataset.hold;restart()});
+  $$('button.hth').forEach(function(bt){bt.addEventListener('click',function(){var f=bt.dataset.film;if(!f)return;delete hv.dataset.hold;
+   hv.src=f;try{hv.currentTime=0}catch(e){}var pr=hv.play();if(pr&&pr.catch)pr.catch(function(){});
+   $$('button.hth').forEach(function(x){x.classList.toggle('on',x===bt)});hxNow.querySelector('span').textContent='Now playing: '+bt.dataset.name;hxNow.classList.add('on');
+   var pb=d.getElementById('hpause');if(pb){pb.textContent='Pause';pb.setAttribute('aria-pressed','false')}})})}
+}
 
 /* progress line */
 var bar=d.createElement('div');bar.className='fxbar';d.body.appendChild(bar);
@@ -155,14 +163,9 @@ $$('.num[data-to]').forEach(function(n){var to=+n.dataset.to,o={v:0};gsap.to(o,{
 $$('.xcred b').forEach(function(b){var m=b.textContent.match(/^(\d+)(\+?)$/);if(!m)return;var o={v:0};gsap.to(o,{v:+m[1],duration:1.8,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%',once:true},onUpdate:function(){b.textContent=Math.round(o.v)+m[2]}})});
 $$('.fnums>div').forEach(function(x,i){gsap.from(x,{y:60,opacity:0,duration:1.1,ease:'expo.out',delay:i*.08,scrollTrigger:{trigger:x,start:'top 90%',once:true}})});
 
-/* ===== client logos: every client on show; cards turn to their colour side one after another ===== */
+/* ===== client logos: tiles rise in ===== */
 var lg=d.getElementById('lgrid');
-if(lg){var cells=$$('.lc:not(.lcta)',lg);var live=false,hover=null,timer=null;
- function turn(){if(!live)return;var c=cells[Math.floor(Math.random()*cells.length)];if(c===hover)return;var k=c.querySelector('.lcard');k.classList.add('fl');setTimeout(function(){k.classList.remove('fl')},2600)}
- if('IntersectionObserver' in W)new IntersectionObserver(function(es){live=es[0].isIntersecting;if(live&&!timer)timer=setInterval(turn,700);else if(!live&&timer){clearInterval(timer);timer=null}}).observe(lg);
- cells.forEach(function(c){c.addEventListener('pointerenter',function(){hover=c});c.addEventListener('pointerleave',function(){if(hover===c)hover=null})});
- lg.addEventListener('pointermove',function(e){var r=lg.getBoundingClientRect();lg.style.setProperty('--mx',(e.clientX-r.left)+'px');lg.style.setProperty('--my',(e.clientY-r.top)+'px')});
- gsap.from($$('.lc',lg),{opacity:0,y:30,duration:.8,ease:'power3.out',stagger:{each:.015,from:'random'},scrollTrigger:{trigger:lg,start:'top 85%',once:true}})}
+if(lg)gsap.from(lg.children,{opacity:0,y:30,duration:.8,ease:'power3.out',stagger:{each:.015,from:'random'},scrollTrigger:{trigger:lg,start:'top 85%',once:true}});
 /* "Your turn" cards: glow follows the pointer */
 $$('.askin').forEach(function(a){a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 
